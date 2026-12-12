@@ -1,0 +1,3712 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAPPY BIRTHDAY PLA — 18 DECEMBER</title>
+  <style>
+    :root {
+      /* Minimal Cute Birthday — Balanced Pastel Palette */
+      --bg-cream: #fffdf9;
+      --bg-pastel-pink: #fff0f6;
+      --bg-lavender: #f5f0ff;
+      --bg-sky: #f0f9ff;
+      --bg-butter: #fefce8;
+      --bg-peach: #fff5f0;
+
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-soft: #fff8fb;
+
+      --pink-main: #f472b6;
+      --pink-accent: #db2777;
+      --pink-soft: #fce7f3;
+      --lavender-accent: #8b5cf6;
+      --lavender-soft: #ede9fe;
+      --sky-accent: #0ea5e9;
+      --sky-soft: #e0f2fe;
+      --butter-accent: #eab308;
+      --butter-soft: #fef9c3;
+      --peach-accent: #f97316;
+      --peach-soft: #ffedd5;
+
+      --ink: #4a2c3d;
+      --ink-muted: #7e5a6e;
+      --ink-light: #b08d9f;
+
+      --border-soft: rgba(244, 114, 182, 0.14);
+      --border-pastel: rgba(139, 92, 246, 0.16);
+
+      --success: #10b981;
+      --danger: #e11d48;
+      --warning: #f59e0b;
+
+      --radius-sm: 14px;
+      --radius-md: 22px;
+      --radius-lg: 30px;
+      --radius-full: 9999px;
+
+      --shadow-soft: 0 10px 30px -4px rgba(74, 44, 61, 0.06), 0 2px 8px -2px rgba(74, 44, 61, 0.04);
+      --shadow-card: 0 16px 36px -4px rgba(74, 44, 61, 0.08), 0 4px 12px -2px rgba(74, 44, 61, 0.04);
+      --shadow-float: 0 24px 48px -8px rgba(219, 39, 119, 0.16), 0 6px 16px -4px rgba(219, 39, 119, 0.08);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans Thai", sans-serif;
+      --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body.locked-countdown {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    body.modal-open {
+      overflow: hidden !important;
+    }
+
+    /* Dynamic Owner Background Layer */
+    #owner-bg-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 15%, var(--bg-pastel-pink) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, var(--bg-lavender) 0%, transparent 45%),
+        radial-gradient(circle at 20% 85%, var(--bg-sky) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, var(--bg-butter) 0%, transparent 50%),
+        var(--bg-cream);
+    }
+
+    #owner-bg-image {
+      position: absolute;
+      inset: -20px;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: 50% 30%;
+      transition: filter 0.3s ease, opacity 0.3s ease, background-position 0.3s ease;
+    }
+
+    #owner-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        165deg,
+        rgba(255, 240, 246, 0.76) 0%,
+        rgba(245, 240, 255, 0.78) 38%,
+        rgba(240, 249, 255, 0.78) 72%,
+        rgba(255, 253, 249, 0.88) 100%
+      );
+    }
+
+    /* Meteor Shower & Fireworks Canvas */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* Floating Cute SVG Decorations */
+    .floating-decor {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .decor-item {
+      position: absolute;
+      opacity: 0.55;
+      animation: floatGentle 6s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    .sample-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--butter-soft);
+      color: #a16207;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      margin-left: 6px;
+    }
+
+    /* Test Mode Floating Banner (Only visible when owner enables Test Mode) */
+    #test-mode-floating-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 95;
+      background: linear-gradient(90deg, #fef3c7, #ffedd5, #fce7f3);
+      color: #92400e;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    #test-mode-floating-bar.active {
+      display: flex;
+    }
+
+    /* =================================================================
+       FULLSCREEN LOCKED COUNTDOWN GATE (SHOWN BEFORE BIRTHDAY REACHED)
+       ================================================================= */
+    #fullscreen-countdown-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(252, 231, 243, 0.75) 0%, transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(237, 233, 254, 0.75) 0%, transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(224, 242, 254, 0.7) 0%, transparent 50%),
+        rgba(255, 251, 253, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: opacity 0.45s ease;
+    }
+
+    #fullscreen-countdown-gate.hidden-gate {
+      display: none !important;
+    }
+
+    .gate-card {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: var(--radius-lg);
+      padding: 40px 26px;
+      box-shadow: var(--shadow-float);
+      position: relative;
+    }
+
+    .gate-illust-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--pink-soft), var(--lavender-soft));
+      color: var(--pink-accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+    }
+
+    .gate-title {
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #db2777 0%, #8b5cf6 55%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      user-select: none;
+      cursor: pointer;
+      filter: drop-shadow(0 4px 12px rgba(219, 39, 119, 0.32));
+    }
+
+    .gate-subtitle {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+
+    .cd-box {
+      border-radius: var(--radius-md);
+      padding: 18px 8px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cd-box.tone-pink { background: linear-gradient(180deg, #ffffff 0%, #fff0f6 100%); }
+    .cd-box.tone-lavender { background: linear-gradient(180deg, #ffffff 0%, #f5f0ff 100%); }
+    .cd-box.tone-sky { background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); }
+    .cd-box.tone-butter { background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%); }
+
+    .cd-number {
+      font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+      font-weight: 800;
+      color: var(--pink-accent);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.22s ease;
+    }
+
+    .cd-box.tone-lavender .cd-number { color: #7c3aed; }
+    .cd-box.tone-sky .cd-number { color: #0284c7; }
+    .cd-box.tone-butter .cd-number { color: #d97706; }
+
+    .cd-number.pulse {
+      transform: scale(1.08);
+    }
+
+    .cd-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .cd-meta {
+      font-size: 0.82rem;
+      color: var(--ink-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =================================================================
+       BIRTHDAY CELEBRATION OVERLAY (~4 SECONDS WHEN COUNTDOWN HITS 0)
+       ================================================================= */
+    #birthday-celebration-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(244, 114, 182, 0.9) 0%, transparent 50%),
+        radial-gradient(circle at 75% 30%, rgba(167, 139, 250, 0.9) 0%, transparent 50%),
+        radial-gradient(circle at 50% 75%, rgba(251, 146, 60, 0.85) 0%, transparent 55%),
+        rgba(64, 24, 48, 0.94);
+      backdrop-filter: blur(18px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #fff;
+    }
+
+    #birthday-celebration-overlay.active {
+      display: flex;
+      animation: fadeInCelebration 0.5s ease forwards;
+    }
+
+    @keyframes fadeInCelebration {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .celebration-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fef9c3;
+      padding: 6px 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      margin-bottom: 18px;
+    }
+
+    .celebration-title {
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffffff 0%, #fef08a 50%, #fbcfe8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .celebration-msg {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      color: #fce7f3;
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    /* =================================================================
+       MAIN UNLOCKED WEBSITE CONTAINER (ONLY 3 MAIN BUTTONS)
+       ================================================================= */
+    #main-unlocked-app {
+      display: none;
+    }
+
+    #main-unlocked-app.unlocked-visible {
+      display: block;
+      animation: fadeInCelebration 0.55s ease forwards;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 40px 24px 36px;
+      text-align: center;
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-portrait-ring {
+      width: 122px;
+      height: 122px;
+      margin: 0 auto 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .hero-portrait-inner {
+      width: 100%;
+      height: 100%;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #db2777 0%, #8b5cf6 55%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      cursor: pointer;
+      user-select: none;
+      filter: drop-shadow(0 4px 12px rgba(219, 39, 119, 0.32));
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      color: var(--ink-muted);
+      max-width: 480px;
+      margin: 0 auto 30px;
+      font-weight: 500;
+    }
+
+    /* 3 Main Action Cards Grid (Equal Size, Cute Multi-Pastel) */
+    .three-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .main-action-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 26px 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      font: inherit;
+      transition: var(--transition);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      min-height: 158px;
+    }
+
+    .main-action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-float);
+    }
+
+    .main-action-card:active {
+      transform: scale(0.97);
+    }
+
+    .main-action-card.card-wish {
+      background: linear-gradient(145deg, #fff0f6 0%, #fce7f3 100%);
+      color: #9d174d;
+      border-color: var(--border-soft);
+    }
+
+    .main-action-card.card-photo {
+      background: linear-gradient(145deg, #f5f0ff 0%, #e0f2fe 100%);
+      color: #5b21b6;
+      border-color: var(--border-pastel);
+    }
+
+    .main-action-card.card-gift {
+      background: linear-gradient(145deg, #fefce8 0%, #ffedd5 100%);
+      color: #9a3412;
+      border-color: rgba(249, 115, 22, 0.15);
+    }
+
+    .action-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-wish .action-icon-circle { color: var(--pink-accent); }
+    .card-photo .action-icon-circle { color: var(--lavender-accent); }
+    .card-gift .action-icon-circle { color: var(--peach-accent); }
+
+    .action-card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .action-card-sub {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      font-weight: 600;
+    }
+
+    /* Wishes Wall Section on Main Page */
+    .wishes-wall-section {
+      margin-top: 38px;
+    }
+
+    .wall-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .wall-header h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .wish-card {
+      background: var(--surface-solid);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .wish-card:nth-child(4n+1) { background: linear-gradient(180deg, #ffffff 0%, #fff7fb 100%); }
+    .wish-card:nth-child(4n+2) { background: linear-gradient(180deg, #ffffff 0%, #faf7ff 100%); }
+    .wish-card:nth-child(4n+3) { background: linear-gradient(180deg, #ffffff 0%, #f5fbff 100%); }
+    .wish-card:nth-child(4n+4) { background: linear-gradient(180deg, #ffffff 0%, #fffdf2 100%); }
+
+    .wish-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-float);
+    }
+
+    .pin-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--pink-soft);
+      color: var(--pink-accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .wish-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wish-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-soft), var(--lavender-soft));
+      color: var(--pink-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .wish-sender {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .wish-time {
+      font-size: 0.75rem;
+      color: var(--ink-light);
+    }
+
+    .wish-message {
+      font-size: 0.94rem;
+      color: var(--ink);
+      white-space: pre-line;
+      line-height: 1.65;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+    }
+
+    .wish-media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+    }
+
+    .wish-media-item {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      height: 145px;
+      background: var(--pink-soft);
+    }
+
+    .wish-media-item img,
+    .wish-media-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .wish-media-item:hover img,
+    .wish-media-item:hover video {
+      transform: scale(1.04);
+    }
+
+    .video-play-pill {
+      position: absolute;
+      inset: 0;
+      background: rgba(74, 44, 61, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Subtle Footer with Secret Multi-Tap Trigger */
+    .cute-footer {
+      margin-top: 54px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-light);
+      padding: 16px;
+      user-select: none;
+    }
+
+    .secret-footer-trigger {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      cursor: default;
+    }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      text-decoration: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px -4px rgba(219, 39, 119, 0.42);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #db2777 0%, #be185d 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn-secondary:hover {
+      background: var(--pink-soft);
+      color: var(--pink-accent);
+    }
+
+    .btn-soft {
+      background: var(--pink-soft);
+      color: var(--pink-accent);
+    }
+
+    .btn-soft:hover {
+      background: #fbcfe8;
+    }
+
+    .btn-lavender {
+      background: var(--lavender-soft);
+      color: var(--lavender-accent);
+    }
+
+    .btn-danger {
+      background: #ffe4e6;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.8rem;
+    }
+
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: var(--pink-accent);
+      color: #fff;
+    }
+
+    /* =================================================================
+       MODAL 4: IMAGE LIGHTBOX & VIDEO VIEWER (Immersive Borderless)
+       ================================================================= */
+    #lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    #lightbox-modal.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-immersive-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 95vw;
+      max-height: 95vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 160;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .lightbox-close-btn:hover {
+      background: var(--pink-accent);
+      border-color: var(--pink-accent);
+      transform: scale(1.1);
+    }
+
+    #lightbox-media-holder img,
+    #lightbox-media-holder video {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    #lightbox-caption {
+      margin-top: 16px;
+      color: #fbcfe8;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(74, 44, 61, 0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-dialog {
+      background: var(--surface-solid);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-float);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-dialog.modal-xl {
+      max-width: 920px;
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(90deg, var(--bg-pastel-pink), var(--bg-lavender), var(--bg-sky));
+    }
+
+    .modal-header h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .modal-dialog form {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      background: var(--bg-cream);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      font: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: #fff;
+      border: 1.5px solid rgba(219, 39, 119, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      transition: var(--transition);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--pink-accent);
+      box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.2);
+    }
+
+    .identity-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .identity-option {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      background: #fff;
+      transition: var(--transition);
+    }
+
+    .identity-option.active {
+      border-color: var(--pink-accent);
+      background: var(--pink-soft);
+      color: var(--pink-accent);
+    }
+
+    .upload-dropzone {
+      border: 2px dashed rgba(219, 39, 119, 0.3);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .upload-dropzone:hover {
+      border-color: var(--pink-accent);
+      background: var(--pink-soft);
+    }
+
+    /* Progress Bar */
+    .upload-progress-wrap {
+      display: none;
+      margin-top: 12px;
+      background: #fce7f3;
+      border-radius: var(--radius-full);
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .upload-progress-wrap.active {
+      display: block;
+    }
+
+    .upload-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ec4899, #8b5cf6, #0ea5e9);
+      transition: width 0.2s ease;
+    }
+
+    .upload-status-text {
+      font-size: 0.78rem;
+      color: var(--pink-accent);
+      font-weight: 700;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .upload-status-text.active {
+      display: block;
+    }
+
+    .preview-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .preview-thumb {
+      width: 88px;
+      height: 88px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      background: #fff;
+      box-shadow: var(--shadow-card);
+    }
+
+    .preview-thumb img,
+    .preview-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-duration-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .preview-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(225, 29, 72, 0.92);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Gallery inside Modal (เอารูปมาแฮป) */
+    .pla-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .pla-photo-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .pla-photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-float);
+    }
+
+    .cover-ribbon {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--pink-accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .pla-photo-img-wrap {
+      height: 230px;
+      background: var(--bg-pastel-pink);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .pla-photo-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .pla-photo-card:hover .pla-photo-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .pla-photo-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .ig-story-tip {
+      background: linear-gradient(135deg, #fdf2f8, #f5f3ff, #eff6ff);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Gift Modal Cards */
+    .gift-cute-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .gift-cute-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fc 100%);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .qr-preview-box {
+      width: 185px;
+      height: 185px;
+      margin: 4px auto;
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      background: #fff;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-preview-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .bank-box {
+      background: var(--bg-butter);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .bank-number {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--pink-accent);
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0;
+    }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .admin-tab-btn {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .admin-tab-btn.active {
+      background: var(--pink-accent);
+      color: #fff;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 60px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      top: 20px;
+      right: 16px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: rgba(255, 255, 255, 0.96);
+      border-left: 4px solid var(--pink-accent);
+      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-float);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+      animation: toastSlideIn 0.25s ease forwards;
+    }
+
+    @keyframes toastSlideIn {
+      from { transform: translateX(30px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: var(--radius-md);
+    }
+
+    @media (max-width: 720px) {
+      .three-actions-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .main-action-card {
+        min-height: auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 18px 20px;
+      }
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .range-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    .emo { display: inline-block; font-size: 1.1em; line-height: 1; flex-shrink: 0; font-style: normal; }
+    .hero-title, .gate-title { background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%); -webkit-background-clip: text; background-clip: text; }
+    .hero-title, .gate-title { -webkit-touch-callout: none; touch-action: manipulation; }
+    .pla-name {
+      display: inline; font-size: 1em; letter-spacing: inherit;
+      background: none; -webkit-text-fill-color: #ffffff; color: #ffffff;
+      animation: none; filter: none;
+    }
+    .hero-title, .gate-title, .celebration-title {
+      filter: drop-shadow(0 2px 2px rgba(74, 44, 61, 0.55)) drop-shadow(0 6px 14px rgba(139, 92, 246, 0.4)) !important;
+    }
+    #fullscreen-countdown-gate { backdrop-filter: blur(2px) !important; -webkit-backdrop-filter: blur(2px) !important; background: rgba(255, 251, 253, 0.5) !important; }
+  </style>
+</head>
+<body class="locked-countdown">
+
+  <!-- Dynamic Owner Background & Balanced Multi-Pastel Overlay -->
+  <div id="owner-bg-wrapper">
+    <div id="owner-bg-image"></div>
+    <div id="owner-bg-overlay"></div>
+  </div>
+
+  <!-- Meteor Shower & Starlight Canvas -->
+  <canvas id="sky-canvas"></canvas>
+  <!-- Fireworks Celebration Canvas -->
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- Subtle Floating Cute Illustrations (Stars, Hearts, Flowers, Sparkles) -->
+  <div class="floating-decor" aria-hidden="true">
+    <span class="decor-item" style="top:12%;left:8%;font-size:26px;line-height:1">⭐</span>
+    <span class="decor-item" style="top:22%;right:10%;font-size:26px;line-height:1">💜</span>
+    <span class="decor-item" style="bottom:18%;left:12%;font-size:26px;line-height:1">🌸</span>
+    <span class="decor-item" style="bottom:24%;right:8%;font-size:26px;line-height:1">✨</span>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Test Mode Floating Indicator (Only visible when Admin activates Test Mode) -->
+  <div id="test-mode-floating-bar">
+    <span>⚡ โหมดทดสอบ (Test Mode) — ข้อมูลแยกจากหน้าเว็บจริง 100%</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openSecretAdminModal()">ตั้งค่าแอดมิน / ทดสอบ</button>
+      <button type="button" class="btn btn-danger btn-sm" onclick="disableTestMode()">ปิด Test Mode</button>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       STEP 1: FULLSCREEN COUNTDOWN GATE (LOCKED UNTIL BIRTHDAY REACHED)
+       ================================================================= -->
+  <section id="fullscreen-countdown-gate" aria-label="นับถอยหลังสู่วันเกิด">
+    <div class="gate-card">
+      <div class="gate-illust-row">
+        <span class="date-pill">
+          <span class="emo" style="">✨</span>
+          <span id="gate-date-badge">18 DECEMBER</span>
+        </span>
+      </div>
+
+      <!-- Secret Admin Entry: Hold Title for 1.5s -->
+      <h1 class="gate-title" id="gate-hero-title" title="HAPPY BIRTHDAY PLA">HAPPY BIRTHDAY PLA</h1>
+      <p class="gate-subtitle" id="gate-status-text">อีกไม่นานก็ถึงวันพิเศษแล้ว ✨</p>
+
+      <div class="countdown-grid">
+        <div class="cd-box tone-pink">
+          <div class="cd-number" id="cd-days">00</div>
+          <div class="cd-label">วัน</div>
+        </div>
+        <div class="cd-box tone-lavender">
+          <div class="cd-number" id="cd-hours">00</div>
+          <div class="cd-label">ชั่วโมง</div>
+        </div>
+        <div class="cd-box tone-sky">
+          <div class="cd-number" id="cd-mins">00</div>
+          <div class="cd-label">นาที</div>
+        </div>
+        <div class="cd-box tone-butter">
+          <div class="cd-number" id="cd-secs">00</div>
+          <div class="cd-label">วินาที</div>
+        </div>
+      </div>
+
+      <div class="cd-meta">
+        <span id="target-bday-display">18 ธันวาคม • 00:00 น. (เวลาประเทศไทย)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       STEP 2: BIRTHDAY CELEBRATION OVERLAY (~4 SECONDS FIREWORKS)
+       ================================================================= -->
+  <div id="birthday-celebration-overlay" role="dialog" aria-modal="true">
+    <div class="celebration-badge">✨ 18 DECEMBER • HAPPY BIRTHDAY ✨</div>
+    <h2 class="celebration-title" id="celebration-overlay-title">HAPPY BIRTHDAY PLA</h2>
+    <p class="celebration-msg">สุขสันต์วันเกิดนะปลา! ขอให้มีรอยยิ้มและความสุขในทุก ๆ วันเลย 🎂💖</p>
+  </div>
+
+  <!-- =================================================================
+       STEP 3: MAIN UNLOCKED WEBSITE (ONLY 3 MAIN BUTTONS + WISH WALL)
+       ================================================================= -->
+  <div id="main-unlocked-app">
+    <main class="container">
+
+      <!-- Hero Card with ONLY 3 Main Action Buttons -->
+      <section class="hero-card">
+        <div class="date-pill">
+          <span class="emo" style="">📅</span>
+          <span id="display-date-badge">18 DECEMBER</span>
+        </div>
+
+        <!-- Secret Admin Trigger 1: Hold Portrait or Title for 1.5s -->
+        <div class="hero-portrait-ring" id="secret-hold-portrait">
+          <div id="hero-avatar-img" class="hero-portrait-inner"></div>
+        </div>
+
+        <h1 class="hero-title" id="display-hero-title">HAPPY BIRTHDAY PLA</h1>
+        <p class="hero-subtitle" id="display-hero-subtitle">A special day for someone special.</p>
+
+        <!-- ONLY 3 MAIN BUTTONS AS SPECIFIED -->
+        <div class="three-actions-grid">
+          <!-- Button 1: เขียนอวยพรวันเกิด -->
+          <button type="button" class="main-action-card card-wish" onclick="openWishModal()">
+            <div class="action-icon-circle">
+              <span class="emo" style="font-size:23px;">💖</span>
+            </div>
+            <div>
+              <div class="action-card-title">เขียนอวยพรวันเกิด</div>
+              <div class="action-card-sub">ส่งข้อความ รูป &amp; วิดีโอ</div>
+            </div>
+          </button>
+
+          <!-- Button 2: เอารูปมาแฮป -->
+          <button type="button" class="main-action-card card-photo" onclick="openPhotoHubModal()">
+            <div class="action-icon-circle">
+              <span class="emo" style="font-size:23px;">🖼️</span>
+            </div>
+            <div>
+              <div class="action-card-title">เอารูปมาแฮป</div>
+              <div class="action-card-sub">โหลดรูปปลาไปลง Story</div>
+            </div>
+          </button>
+
+          <!-- Button 3: ให้ของขวัญ -->
+          <button type="button" class="main-action-card card-gift" onclick="openGiftModal()">
+            <div class="action-icon-circle">
+              <span class="emo" style="font-size:23px;">🎁</span>
+            </div>
+            <div>
+              <div class="action-card-title">ให้ของขวัญ</div>
+              <div class="action-card-sub">QR พร้อมเพย์ &amp; เลขบัญชี</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Wishes Wall -->
+      <section id="wishes-sec" class="wishes-wall-section">
+        <div class="wall-header">
+          <h2>
+            <span class="emo" style="font-size:19px;">💬</span>
+            คำอวยพรจากเพื่อน ๆ
+          </h2>
+        </div>
+        <div id="wishes-list" class="wishes-grid"></div>
+      </section>
+
+      <!-- Subtle Footer (Secret Admin Multi-Tap 5 times on 💖) -->
+      <footer class="cute-footer">
+        <span id="secret-footer-tap" class="secret-footer-trigger">Made with 💖 for PLA • 18 DECEMBER</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- =================================================================
+       MODAL 1: เขียนอวยพรวันเกิด (Images <= 50MB, Videos <= 30s + Progress Bar)
+       ================================================================= -->
+  <div id="wish-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>
+          <span class="emo" style="">💖</span>
+          เขียนอวยพรวันเกิด
+        </h3>
+        <button type="button" class="icon-btn" onclick="closeModal('wish-modal')" aria-label="ปิด">❌</button>
+      </div>
+      <form id="wish-form" onsubmit="submitWishForm(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">ผู้ส่งคำอวยพร</label>
+            <div class="identity-toggle">
+              <div id="wish-id-named" class="identity-option active" onclick="setWishIdentityMode('named')">
+                ระบุชื่อผู้ส่ง
+              </div>
+              <div id="wish-id-anon" class="identity-option" onclick="setWishIdentityMode('anonymous')">
+                ไม่ระบุตัวตน
+              </div>
+            </div>
+          </div>
+
+          <div id="wish-sender-container" class="form-group">
+            <label class="form-label" for="wish-sender-input">ชื่อของคุณ</label>
+            <input type="text" id="wish-sender-input" class="form-input" placeholder="ใส่ชื่อเล่นหรือชื่อของคุณ..." required maxlength="60">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="wish-message-input">ข้อความอวยพร</label>
+            <textarea id="wish-message-input" class="form-textarea" rows="4" placeholder="เขียนคำอวยพรวันเกิดให้ปลา..." required maxlength="1000"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">แนบรูปภาพ (JPG, PNG, WebP ไม่เกิน 50 MB) หรือวิดีโอ (ไม่เกิน 30 วินาที)</label>
+            <div class="upload-dropzone" onclick="document.getElementById('wish-media-input').click()">
+              <span class="emo" style="margin:0 auto 6px;font-size:23px;">📤</span>
+              <div style="font-size:0.86rem;font-weight:700;color:var(--ink)">แตะเพื่อเลือกรูปภาพหรือวิดีโอ</div>
+              <div style="font-size:0.75rem;color:var(--ink-light)">รองรับหลายภาพ • วิดีโอความยาวไม่เกิน 30 วินาที</div>
+              <input type="file" id="wish-media-input" accept="image/jpeg,image/jpg,image/png,image/webp,video/mp4,video/webm,video/quicktime" multiple style="display:none" onchange="handleWishMediaSelect(event)">
+            </div>
+
+            <!-- Upload Progress Bar & Status -->
+            <div id="wish-upload-progress-wrap" class="upload-progress-wrap">
+              <div id="wish-upload-progress-bar" class="upload-progress-bar"></div>
+            </div>
+            <div id="wish-upload-status" class="upload-status-text">กำลังตรวจสอบไฟล์...</div>
+
+            <div id="wish-media-preview" class="preview-strip"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('wish-modal')">ยกเลิก</button>
+          <button type="submit" id="wish-submit-btn" class="btn btn-primary">ส่งคำอวยพร</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 2: เอารูปมาแฮป (PLA PHOTO HUB FOR IG STORY SHARE & DOWNLOAD)
+       ================================================================= -->
+  <div id="photo-hub-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <h3>
+          <span class="emo" style="">🖼️</span>
+          เอารูปมาแฮป — รูปภาพของปลา
+        </h3>
+        <button type="button" class="icon-btn" onclick="closeModal('photo-hub-modal')" aria-label="ปิด">❌</button>
+      </div>
+      <div class="modal-body">
+        <!-- Short IG Story Instruction -->
+        <div class="ig-story-tip">
+          <div>
+            <strong>วิธีนำไปลง Instagram Story:</strong> กดปุ่ม <strong>แชร์รูป</strong> (หากมือถือรองรับ) หรือกด <strong>ดาวน์โหลดรูป</strong> แล้วเปิดแอป Instagram เลือกรูปที่บันทึกไว้ไปขึ้น Story แฮปวันเกิดปลาได้เลย ✨
+          </div>
+        </div>
+
+        <div id="pla-photo-hub-list" class="pla-gallery-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('photo-hub-modal')">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 3: ให้ของขวัญ (QR PROMPTPAY & BANK ACCOUNT)
+       ================================================================= -->
+  <div id="gift-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <h3>
+          <span class="emo" style="">🎁</span>
+          ส่งของขวัญวันเกิดให้ปลา 🎁
+        </h3>
+        <button type="button" class="icon-btn" onclick="closeModal('gift-modal')" aria-label="ปิด">❌</button>
+      </div>
+      <div class="modal-body">
+        <div id="gift-list" class="gift-cute-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('gift-modal')">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 4: IMAGE LIGHTBOX & VIDEO VIEWER (Immersive Borderless)
+       ================================================================= -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" style="padding: 0;">
+    <button type="button" class="lightbox-close-btn" onclick="closeModal('lightbox-modal')" aria-label="ปิด">❌</button>
+    <div class="lightbox-immersive-container">
+      <div id="lightbox-media-holder"></div>
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 5: SECRET ADMIN LOGIN (PASSWORD WITH SHOW/HIDE TOGGLE, NO PUBLIC SIGNUP)
+       ================================================================= -->
+  <div id="admin-login-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width:420px">
+      <div class="modal-header">
+        <h3>
+          <span class="emo" style="">🔒</span>
+          เข้าสู่ระบบจัดการเว็บไซต์ (Admin)
+        </h3>
+        <button type="button" class="icon-btn" onclick="closeModal('admin-login-modal')">❌</button>
+      </div>
+      <form onsubmit="submitAdminLogin(event)">
+        <div class="modal-body">
+          <div id="admin-login-hint" style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:14px;background:var(--surface-soft);padding:10px 12px;border-radius:10px">
+            กรอกรหัสผ่านแอดมินเพื่อแก้ไขข้อมูลเว็บไซต์ (หากเข้าครั้งแรก รหัสผ่านที่คุณกรอกจะถูกเข้ารหัส SHA-256 และตั้งเป็นรหัสผ่านแอดมินของเครื่องนี้ทันที)
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="admin-password-input">รหัสผ่านแอดมิน</label>
+            <div style="position:relative;display:flex;align-items:center">
+              <input type="password" id="admin-password-input" class="form-input" placeholder="กรอกรหัสผ่าน..." required style="padding-right:82px">
+              <button type="button" id="toggle-pwd-btn" class="btn btn-soft btn-sm" style="position:absolute;right:6px;padding:5px 10px;font-size:0.74rem" onclick="togglePasswordVisibility()">
+                แสดง
+              </button>
+            </div>
+          </div>
+          <button type="button" id="reset-pwd-btn" class="btn btn-soft btn-sm" style="margin-top:4px" onclick="resetAdminPassword()">🔑 ลืมรหัสผ่าน? รีเซ็ตรหัส</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('admin-login-modal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">เข้าสู่ระบบแอดมิน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 6: SECRET ADMIN PANEL (FULL MANAGEMENT + TEST MODE + STORAGE CONFIG)
+       ================================================================= -->
+  <div id="admin-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <h3>
+          <span class="emo" style="">🛡️</span>
+          จัดการเว็บไซต์วันเกิด (Secret Admin Panel)
+        </h3>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="button" class="btn btn-danger btn-sm" onclick="logoutAdminSession()">ออกจากระบบแอดมิน</button>
+          <button type="button" class="icon-btn" onclick="closeModal('admin-modal')">❌</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <!-- Admin Navigation Tabs -->
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('tab-site', this)">1. ข้อมูลเว็บไซต์ &amp; Countdown</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-photos', this)">2. รูปภาพ (เอารูปมาแฮป)</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-wishes', this)">3. คำอวยพร</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-gifts', this)">4. ของขวัญ (QR &amp; บัญชี)</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-test', this)">5. ระบบทดสอบ (Test Mode)</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-storage', this)">6. ฐานข้อมูล &amp; รหัสผ่าน</button>
+        </div>
+
+        <!-- TAB 1: ข้อมูลเว็บไซต์ & วันเวลานับถอยหลัง -->
+        <div id="tab-site" class="admin-tab-pane">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+            <div class="form-group">
+              <label class="form-label">ชื่อเจ้าของวันเกิด</label>
+              <input type="text" id="adm-owner-name" class="form-input" value="PLA">
+            </div>
+            <div class="form-group">
+              <label class="form-label">ป้ายวันที่ (Date Badge)</label>
+              <input type="text" id="adm-date-badge" class="form-input" value="18 DECEMBER">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ข้อความหน้าแรก (Hero Title)</label>
+            <input type="text" id="adm-hero-title" class="form-input" value="HAPPY BIRTHDAY PLA">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ข้อความต้อนรับ (Subtitle)</label>
+            <input type="text" id="adm-hero-subtitle" class="form-input" value="A special day for someone special.">
+          </div>
+          <div class="form-group">
+            <label class="form-label">วันและเวลานับถอยหลัง (Asia/Bangkok)</label>
+            <input type="datetime-local" id="adm-target-datetime" class="form-input" value="2026-12-18T00:00">
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveGeneralSettings()">บันทึกข้อมูลเว็บไซต์ &amp; เวลา Countdown</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="unlockCountdownImmediatelyForOwner()">ตั้งเวลาเป็นถึงวันเกิดแล้ว (ปลดล็อกหน้าเว็บจริง)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setNextYearBirthdayTarget()">ตั้งเป็น 18 ธ.ค. ปีถัดไป</button>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border-soft);margin:18px 0">
+          <h4 style="margin-bottom:10px;color:var(--pink-accent)">รูปพื้นหลัง &amp; รูปโปรไฟล์หน้าแรก</h4>
+          <div class="form-group">
+            <label class="form-label">อัปโหลดรูปพื้นหลัง / รูปหน้าปกของปลา</label>
+            <input type="file" accept="image/*" class="form-input" onchange="handleAdminBgUpload(event)">
+          </div>
+          <div class="range-row">
+            <span>ความโปร่งใสพื้นหลัง</span>
+            <input type="range" id="bg-opacity" min="10" max="100" value="40" oninput="updateBgAndMeteorSettings()">
+            <span id="bg-opacity-val">40%</span>
+          </div>
+          <div class="range-row">
+            <span>ความเบลอพื้นหลัง</span>
+            <input type="range" id="bg-blur" min="0" max="20" value="2" oninput="updateBgAndMeteorSettings()">
+            <span id="bg-blur-val">2px</span>
+          </div>
+        </div>
+
+        <!-- TAB 2: จัดการรูปภาพในหน้า "เอารูปมาแฮป" -->
+        <div id="tab-photos" class="admin-tab-pane" style="display:none">
+          <div style="background:var(--surface-soft);padding:16px;border-radius:var(--radius-sm);margin-bottom:18px">
+            <h4 style="margin-bottom:10px;color:var(--lavender-accent)">อัปโหลดรูปภาพของปลา (เพิ่มได้หลายรูปพร้อมกัน)</h4>
+            <div class="form-group">
+              <label class="form-label">เลือกรูปภาพ (รองรับการเลือกหลายรูป)</label>
+              <input type="file" id="adm-gallery-files" accept="image/jpeg,image/png,image/webp" multiple class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">คำบรรยายรูปภาพ (ไม่บังคับ)</label>
+              <input type="text" id="adm-gallery-caption" class="form-input" placeholder="เช่น รูปวันเกิดปลา • เอาไปลง Story แฮปได้เลย">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="adminUploadMultiplePhotos()">+ อัปโหลดรูปเข้าหน้าเอารูปมาแฮป</button>
+          </div>
+          <div id="admin-gallery-table"></div>
+        </div>
+
+        <!-- TAB 3: จัดการคำอวยพร -->
+        <div id="tab-wishes" class="admin-tab-pane" style="display:none">
+          <div id="admin-wishes-table"></div>
+        </div>
+
+        <!-- TAB 4: จัดการของขวัญ (QR พร้อมเพย์ & บัญชีธนาคาร) -->
+        <div id="tab-gifts" class="admin-tab-pane" style="display:none">
+          <div style="background:var(--surface-soft);padding:18px;border-radius:var(--radius-sm);margin-bottom:18px">
+            <h4 style="margin-bottom:12px;color:var(--pink-accent)">1. ตั้งค่า QR Code พร้อมเพย์</h4>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+              <div>
+                <label class="form-label">อัปโหลดรูป QR Code พร้อมเพย์</label>
+                <input type="file" id="adm-qr-file" accept="image/*" class="form-input" onchange="adminUpdateQrImage(event)">
+              </div>
+              <div>
+                <label class="form-label">ชื่อบัญชีใต้รูป QR Code</label>
+                <input type="text" id="adm-qr-acc-name" class="form-input" placeholder="ระบุชื่อบัญชีเจ้าของวันเกิด">
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--surface-soft);padding:18px;border-radius:var(--radius-sm);margin-bottom:18px">
+            <h4 style="margin-bottom:12px;color:var(--peach-accent)">2. ตั้งค่าข้อมูลบัญชีธนาคาร</h4>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+              <div>
+                <label class="form-label">ชื่อธนาคาร</label>
+                <input type="text" id="adm-bank-name" class="form-input" placeholder="เช่น ธนาคารกสิกรไทย / SCB">
+              </div>
+              <div>
+                <label class="form-label">ชื่อบัญชี</label>
+                <input type="text" id="adm-bank-acc-name" class="form-input" placeholder="ระบุชื่อบัญชี">
+              </div>
+              <div>
+                <label class="form-label">เลขบัญชี</label>
+                <input type="text" id="adm-bank-acc-num" class="form-input" placeholder="XXX-X-XXXXX-X">
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="adminSaveGiftSettings()">บันทึกข้อมูลของขวัญทั้งหมด</button>
+        </div>
+
+        <!-- TAB 5: ระบบทดสอบ (Test Mode แยกจากข้อมูลจริง) -->
+        <div id="tab-test" class="admin-tab-pane" style="display:none">
+          <div style="background:var(--butter-soft);padding:14px 16px;border-radius:var(--radius-sm);margin-bottom:16px;font-size:0.86rem;color:#854d0e">
+            <strong>ระบบทดสอบ (Test Mode):</strong> ข้อมูลคำอวยพรและรูปภาพที่เพิ่มใน Test Mode จะแยกออกจากข้อมูลจริง 100% เมื่อกดปิด Test Mode เว็บไซต์จะกลับไปใช้เวลาจริงทันที
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+            <button type="button" class="btn btn-primary btn-sm" onclick="enableTestMode()">เปิด Test Mode</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="disableTestMode()">ปิด Test Mode (กลับสู่โหมดจริง)</button>
+          </div>
+
+          <h4 style="margin-bottom:10px">ทดสอบหน้าจอนับถอยหลัง &amp; การปลดล็อกหน้าเว็บ</h4>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:18px">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="simulateCountdownRemaining(60)">ทดสอบหน้าจอนับถอยหลัง (เหลือ 1 นาที)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="simulateCountdownRemaining(6)">ทดสอบนับถอยหลังเหลือ 6 วินาที</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="simulateCountdownRemaining(0)">ทดสอบหมดเวลา + พลุ 4 วินาที + ปลดล็อกเว็บ</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="testUnlockedMainWebsiteNow()">เปิดดูหน้าเว็บหลักหลังปลดล็อกทันที</button>
+          </div>
+
+          <h4 style="margin-bottom:10px">ทดสอบฟีเจอร์ในโหมดทดสอบ</h4>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('admin-modal');testUnlockedMainWebsiteNow();openWishModal()">ทดลองส่งคำอวยพร (Test Mode)</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('admin-modal');testUnlockedMainWebsiteNow();openPhotoHubModal()">ทดลองหน้าเอารูปมาแฮป</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('admin-modal');testUnlockedMainWebsiteNow();openGiftModal()">ทดลองระบบของขวัญ</button>
+          </div>
+        </div>
+
+        <!-- TAB 6: ฐานข้อมูล (IndexedDB + Supabase Sync) & เปลี่ยนรหัสผ่านแอดมิน -->
+        <div id="tab-storage" class="admin-tab-pane" style="display:none">
+          <div style="background:var(--surface-soft);padding:16px;border-radius:var(--radius-sm);margin-bottom:18px;font-size:0.85rem">
+            <h4 style="color:var(--pink-accent);margin-bottom:6px">การจัดเก็บข้อมูล (Storage Architecture)</h4>
+            <p style="margin-bottom:10px;color:var(--ink-muted)">
+              • <strong>ภายในอุปกรณ์นี้:</strong> ใช้ <strong>IndexedDB</strong> ร่วมกับ LocalStorage เพื่อรองรับการเก็บรูปภาพขนาดใหญ่ (สูงสุด 50 MB) และวิดีโอ (ไม่เกิน 30 วินาที) โดยไม่ติดขีดจำกัด 5 MB ของ LocalStorage<br>
+              • <strong>ซิงก์ข้ามอุปกรณ์ (Optional Supabase Cloud):</strong> ข้อมูลใน Browser เดียวจะไม่ซิงก์ข้ามเครื่องโดยอัตโนมัติ จนกว่าเจ้าของเว็บจะใส่ค่าเชื่อมต่อ Supabase ด้านล่าง
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+              <div>
+                <label class="form-label">Supabase Project URL (ตัวเลือกเสริม)</label>
+                <input type="text" id="adm-supabase-url" class="form-input" placeholder="ใส่ URL ของโปรเจกต์ Supabase">
+              </div>
+              <div>
+                <label class="form-label">Supabase Anon Public Key</label>
+                <input type="password" id="adm-supabase-key" class="form-input" placeholder="ใส่ Anon Key">
+              </div>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" style="margin-top:10px" onclick="saveSupabaseConfig()">บันทึกการเชื่อมต่อฐานข้อมูล Cloud</button>
+          </div>
+
+          <div style="background:var(--surface-soft);padding:16px;border-radius:var(--radius-sm)">
+            <h4 style="color:var(--ink);margin-bottom:8px">เปลี่ยนรหัสผ่านแอดมินใหม่</h4>
+            <div class="form-group">
+              <label class="form-label">รหัสผ่านแอดมินใหม่ (ระบบจัดเก็บเฉพาะค่า SHA-256 Hash ไม่ฝังรหัสผ่านจริงในโค้ด)</label>
+              <input type="password" id="adm-new-password" class="form-input" placeholder="ตั้งรหัสผ่านแอดมินใหม่...">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="changeAdminPassword()">บันทึกรหัสผ่านใหม่</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT CRISP SVG GENERATORS (Self-contained Pastel Illustrations)
+    // =========================================================================
+    function createDreamyPortraitDataUri() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fce7f3"/>
+            <stop offset="50%" stop-color="#ede9fe"/>
+            <stop offset="100%" stop-color="#e0f2fe"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="800" fill="url(#bg)"/>
+        <circle cx="400" cy="320" r="340" fill="url(#glow)"/>
+        <circle cx="170" cy="180" r="10" fill="#f472b6" opacity="0.6"/>
+        <circle cx="640" cy="210" r="12" fill="#a78bfa" opacity="0.6"/>
+        <circle cx="600" cy="560" r="9" fill="#38bdf8" opacity="0.6"/>
+        <g transform="translate(400, 420)">
+          <path d="M-135,220 C-135,95 135,95 135,220 Z" fill="#f472b6" opacity="0.25"/>
+          <circle cx="0" cy="-50" r="96" fill="#fffdf9" stroke="#f472b6" stroke-width="5"/>
+          <path d="M-35,-60 Q-20,-72 -5,-60" stroke="#4a2c3d" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M5,-60 Q20,-72 35,-60" stroke="#4a2c3d" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="-42" cy="-38" r="12" fill="#f472b6" opacity="0.45"/>
+          <circle cx="42" cy="-38" r="12" fill="#f472b6" opacity="0.45"/>
+          <path d="M-18,-30 Q0,-14 18,-30" stroke="#db2777" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M-55,-135 L-25,-105 L0,-145 L25,-105 L55,-135 L42,-85 L-42,-85 Z" fill="#facc15" stroke="#fff" stroke-width="4"/>
+        </g>
+        <text x="400" y="710" text-anchor="middle" font-family="sans-serif" font-size="36" font-weight="800" fill="#831843" letter-spacing="5">PLA • 18 DEC</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function createSampleMemorySvg(title, subtitle, colorA, colorB) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${colorA}"/>
+            <stop offset="100%" stop-color="${colorB}"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="600" fill="url(#g)"/>
+        <circle cx="490" cy="110" r="75" fill="#ffffff" opacity="0.35"/>
+        <circle cx="110" cy="480" r="95" fill="#ffffff" opacity="0.3"/>
+        <rect x="44" y="44" width="512" height="512" rx="28" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.75"/>
+        <text x="300" y="285" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="800" fill="#4a2c3d">${title}</text>
+        <text x="300" y="335" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="600" fill="#7e5a6e">${subtitle}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function createPromptPayQrSvg() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        <rect width="240" height="240" rx="16" fill="#ffffff"/>
+        <rect x="16" y="16" width="208" height="208" rx="12" fill="#fff8fb" stroke="#f472b6" stroke-width="2"/>
+        <rect x="34" y="34" width="52" height="52" fill="none" stroke="#db2777" stroke-width="8" rx="6"/>
+        <rect x="48" y="48" width="24" height="24" fill="#db2777"/>
+        <rect x="154" y="34" width="52" height="52" fill="none" stroke="#db2777" stroke-width="8" rx="6"/>
+        <rect x="168" y="48" width="24" height="24" fill="#db2777"/>
+        <rect x="34" y="154" width="52" height="52" fill="none" stroke="#db2777" stroke-width="8" rx="6"/>
+        <rect x="48" y="168" width="24" height="24" fill="#db2777"/>
+        <circle cx="120" cy="120" r="24" fill="#fce7f3" stroke="#db2777" stroke-width="3"/>
+        <text x="120" y="125" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#db2777">PLA</text>
+        <rect x="104" y="44" width="12" height="12" fill="#4a2c3d"/>
+        <rect x="122" y="62" width="12" height="12" fill="#4a2c3d"/>
+        <rect x="154" y="154" width="16" height="16" fill="#4a2c3d"/>
+        <rect x="182" y="176" width="20" height="20" fill="#db2777"/>
+        <rect x="148" y="184" width="22" height="12" fill="#4a2c3d"/>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PRESERVATION OF EXISTING DATA
+    // =========================================================================
+    const DEFAULT_PORTRAIT = createDreamyPortraitDataUri();
+
+    const state = {
+      isTestMode: false,
+      simulatedTargetTimeMs: null,
+      forceUnlockedInTestMode: false,
+      celebrationPlaying: false,
+      celebrationDoneForCurrentSession: false,
+      wishIdentityMode: 'named',
+      pendingWishMedia: [],
+      currentLightboxItem: null,
+      adminAuthenticated: false,
+      adminPasswordHash: null, // Stored SHA-256 hash in storage, never hardcoded plain password
+
+      settings: {
+        ownerName: 'PLA',
+        dateBadge: '18 DECEMBER',
+        heroTitle: 'HAPPY BIRTHDAY PLA',
+        heroSubtitle: 'A special day for someone special.',
+        birthDateOrigin: '2009-12-18',
+        targetBirthdayIso: '2026-12-18T00:00:00+07:00',
+        bg: {
+          imageUrl: DEFAULT_PORTRAIT,
+          posX: 50,
+          posY: 30,
+          brightness: 102,
+          opacity: 40,
+          blur: 2
+        },
+        meteor: {
+          starCount: 70,
+          freq: 4,
+          speed: 4,
+          size: 2.3,
+          color: '#f472b6'
+        },
+        supabaseUrl: '',
+        supabaseAnonKey: ''
+      },
+
+      // Preserved Production Wishes
+      productionWishes: [
+        {
+          id: 'w-1',
+          sender: 'แพรวา (Praewa)',
+          isAnonymous: false,
+          isSample: true,
+          message: 'สุขสันต์วันเกิดนะปลา! ขอให้วัยใหม่นี้สดใสเหมือนรอยยิ้มของแกเลยนะ มีความสุขมาก ๆ สมหวังในทุกสิ่งที่ตั้งใจไว้เลยยย 💖✨',
+          images: [createSampleMemorySvg('HAPPY PLA DAY', 'Best Friends Forever • 18 DEC (Sample Data)', '#fce7f3', '#ede9fe')],
+          videos: [],
+          pinned: true,
+          hidden: false,
+          createdAt: '18 ธ.ค. • 00:05 น.'
+        },
+        {
+          id: 'w-2',
+          sender: 'Anonymous',
+          isAnonymous: true,
+          isSample: true,
+          message: 'แอบมาส่งคำอวยพรแบบไม่ระบุตัวตน ขอให้ปลามีสุขภาพแข็งแรง ยิ้มเยอะ ๆ ในทุกวันเลยนะ คอยเป็นกำลังใจให้เสมอครับ 🌸',
+          images: [],
+          videos: [],
+          pinned: false,
+          hidden: false,
+          createdAt: '18 ธ.ค. • 00:12 น.'
+        }
+      ],
+
+      // Isolated Test Mode Wishes
+      testWishes: [
+        {
+          id: 'tw-1',
+          sender: 'เพื่อนร่วมทดสอบ (Test Mode)',
+          isAnonymous: false,
+          isSample: true,
+          message: '[ข้อมูลทดสอบใน Test Mode] คำอวยพรนี้แยกจากหน้าเว็บจริง 100%',
+          images: [],
+          videos: [],
+          pinned: true,
+          hidden: false,
+          createdAt: 'TEST MODE'
+        }
+      ],
+
+      // Preserved Production Photos of PLA (Used in "เอารูปมาแฮป")
+      productionGallery: [
+        {
+          id: 'g-1',
+          sender: 'PLA Official',
+          isAnonymous: false,
+          isSample: true,
+          isCover: true,
+          caption: 'รูปวันเกิดปลา #1 — ดาวน์โหลดไปลง IG Story แฮปวันเกิดปลาได้เลย 💖',
+          imageUrl: createSampleMemorySvg('HAPPY BIRTHDAY PLA', '18 December • Story Template #1 (Sample)', '#fce7f3', '#e0f2fe'),
+          pinned: true,
+          hidden: false,
+          createdAt: '18 ธ.ค.'
+        },
+        {
+          id: 'g-2',
+          sender: 'PLA Official',
+          isAnonymous: false,
+          isSample: true,
+          isCover: false,
+          caption: 'รูปวันเกิดปลา #2 — คาเฟ่พาสเทลสดใส 🎂🎀',
+          imageUrl: createSampleMemorySvg('SWEET PLA DAY', 'Pastel Birthday Vibes #2 (Sample)', '#fef9c3', '#fce7f3'),
+          pinned: false,
+          hidden: false,
+          createdAt: '18 ธ.ค.'
+        },
+        {
+          id: 'g-3',
+          sender: 'PLA Official',
+          isAnonymous: false,
+          isSample: true,
+          isCover: false,
+          caption: 'รูปวันเกิดปลา #3 — ท้องฟ้าสีพาสเทล ✨',
+          imageUrl: createSampleMemorySvg('DREAMY WISHES', '18 DEC • Special Memory #3 (Sample)', '#ede9fe', '#ffedd5'),
+          pinned: false,
+          hidden: false,
+          createdAt: '18 ธ.ค.'
+        }
+      ],
+
+      testGallery: [
+        {
+          id: 'tg-1',
+          sender: 'Test Admin',
+          isAnonymous: false,
+          isSample: true,
+          isCover: true,
+          caption: '[รูปทดสอบใน Test Mode] สำหรับทดสอบดาวน์โหลดและแชร์ลง Story',
+          imageUrl: createSampleMemorySvg('TEST STORY PHOTO', 'Sandbox Mode Only', '#fef3c7', '#e0f2fe'),
+          pinned: true,
+          hidden: false,
+          createdAt: 'TEST MODE'
+        }
+      ],
+
+      // Preserved Gift Channels (QR PromptPay + Bank Account)
+      giftChannels: [
+        {
+          id: 'gift-1',
+          type: 'qr',
+          isSample: true,
+          title: 'QR Code พร้อมเพย์',
+          accountName: 'ปลา (ระบุชื่อบัญชีในหน้าแอดมิน)',
+          accountNumber: '',
+          qrUrl: createPromptPayQrSvg(),
+          description: 'กดที่รูป QR Code เพื่อขยายใหญ่ หรือดาวน์โหลดรูป'
+        },
+        {
+          id: 'gift-2',
+          type: 'bank',
+          isSample: true,
+          title: 'ธนาคารกสิกรไทย (ตัวอย่าง — แก้ไขในแอดมิน)',
+          accountName: 'ปลา (ระบุชื่อบัญชีในหน้าแอดมิน)',
+          accountNumber: 'XXX-X-XXXXX-X',
+          qrUrl: '',
+          description: 'ข้อมูลบัญชีธนาคารสำหรับส่งของขวัญวันเกิด'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 3. INDEXEDDB + LOCALSTORAGE PERSISTENCE (Supports large media & preserves old data)
+    // =========================================================================
+    const STORAGE_KEY = 'pla_bday_app_v1';
+    const IDB_NAME = 'PlaBirthdayDB';
+    const IDB_STORE = 'app_state_store';
+
+    // Load from existing localStorage first so no prior data is lost
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+        if (Array.isArray(parsed.productionWishes) && parsed.productionWishes.length > 0) {
+          state.productionWishes = parsed.productionWishes;
+        }
+        if (Array.isArray(parsed.productionGallery) && parsed.productionGallery.length > 0) {
+          state.productionGallery = parsed.productionGallery;
+        }
+        if (Array.isArray(parsed.giftChannels) && parsed.giftChannels.length > 0) {
+          state.giftChannels = parsed.giftChannels;
+        }
+        if (parsed.adminPasswordHash) {
+          state.adminPasswordHash = parsed.adminPasswordHash;
+        }
+      }
+    } catch (e) {}
+
+
+    // =========================================================================
+    // CLOUD (Supabase) — ใส่ url / key ตรงนี้ครั้งเดียว เว็บจะซิงก์ทุกเครื่อง
+    // =========================================================================
+    const CLOUD = { url: '', key: '', bucket: 'pla-media' };
+    function cloudOn() { return !!((CLOUD.url || state.settings.supabaseUrl) && (CLOUD.key || state.settings.supabaseAnonKey)); }
+    function cloudBase() { return (CLOUD.url || state.settings.supabaseUrl).replace(/\/+$/, ''); }
+    function cloudKey() { return CLOUD.key || state.settings.supabaseAnonKey; }
+    async function cloudFetch(path, opts = {}) {
+      const r = await fetch(cloudBase() + path, { ...opts, headers: { apikey: cloudKey(), Authorization: 'Bearer ' + cloudKey(), 'Content-Type': 'application/json', ...(opts.headers || {}) } });
+      if (!r.ok) throw new Error(await r.text());
+      const t = await r.text();
+      return t ? JSON.parse(t) : null;
+    }
+    async function toCloudUrl(dataUri) {
+      if (!cloudOn() || !String(dataUri).startsWith('data:')) return dataUri;
+      try {
+        const blob = await (await fetch(dataUri)).blob();
+        const ext = (blob.type.split('/')[1] || 'bin').replace('quicktime', 'mov').replace('jpeg', 'jpg');
+        const name = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+        const r = await fetch(`${cloudBase()}/storage/v1/object/${CLOUD.bucket}/${name}`, { method: 'POST', headers: { apikey: cloudKey(), Authorization: 'Bearer ' + cloudKey(), 'Content-Type': blob.type, 'x-upsert': 'true' }, body: blob });
+        if (!r.ok) throw new Error(await r.text());
+        return `${cloudBase()}/storage/v1/object/public/${CLOUD.bucket}/${name}`;
+      } catch (e) { console.warn(e); showToast('อัปโหลดขึ้นคลาวด์ไม่สำเร็จ ⚠️'); return dataUri; }
+    }
+    async function cloudPull() {
+      if (!cloudOn()) return false;
+      try {
+        const kv = await cloudFetch('/rest/v1/pla_kv?select=k,v');
+        const wishes = await cloudFetch('/rest/v1/pla_wishes?select=id,data&order=created_at.desc');
+        const sig = JSON.stringify([kv, wishes]);
+        if (sig === cloudPull.last) return false;
+        cloudPull.last = sig;
+        kv.forEach(({ k, v }) => {
+          if (k === 'settings') state.settings = { ...state.settings, ...v, supabaseUrl: state.settings.supabaseUrl, supabaseAnonKey: state.settings.supabaseAnonKey };
+          if (k === 'gallery' && Array.isArray(v)) state.productionGallery = v;
+          if (k === 'gifts' && Array.isArray(v)) state.giftChannels = v;
+        });
+        state.productionWishes = wishes.map(r => r.data);
+        return true;
+      } catch (e) { console.warn(e); return false; }
+    }
+    async function cloudPush() {
+      if (!cloudOn() || !state.adminAuthenticated || state.isTestMode) return;
+      try {
+        const { supabaseUrl, supabaseAnonKey, ...st } = state.settings;
+        await cloudFetch('/rest/v1/pla_kv?on_conflict=k', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify([{ k: 'settings', v: st }, { k: 'gallery', v: state.productionGallery }, { k: 'gifts', v: state.giftChannels }]) });
+        const gone = state.deletedWishIds || [];
+        if (gone.length) { await cloudFetch('/rest/v1/pla_wishes?id=in.(' + gone.map(i => '"' + i + '"').join(',') + ')', { method: 'DELETE' }); state.deletedWishIds = []; }
+        if (state.productionWishes.length) await cloudFetch('/rest/v1/pla_wishes?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify(state.productionWishes.map(w => ({ id: w.id, data: w }))) });
+      } catch (e) { console.warn(e); showToast('ซิงก์ขึ้นคลาวด์ไม่สำเร็จ ⚠️'); }
+    }
+
+    // Title: highlight owner name in its own colour
+    function titleHtml(t) {
+      const n = (state.settings.ownerName || 'PLA').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return escapeHtml(t).replace(new RegExp(n, 'gi'), m => `<span class="pla-name">${m}</span>`);
+    }
+
+    function openIndexedDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = e => resolve(e.target.result);
+        req.onerror = e => reject(e.target.error);
+      });
+    }
+
+    async function loadFromIndexedDb() {
+      try {
+        const db = await openIndexedDb();
+        return new Promise(resolve => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const store = tx.objectStore(IDB_STORE);
+          const getReq = store.get(STORAGE_KEY);
+          getReq.onsuccess = () => {
+            const data = getReq.result;
+            if (data) {
+              if (data.settings) state.settings = { ...state.settings, ...data.settings };
+              if (Array.isArray(data.productionWishes)) state.productionWishes = data.productionWishes;
+              if (Array.isArray(data.productionGallery)) state.productionGallery = data.productionGallery;
+              if (Array.isArray(data.giftChannels)) state.giftChannels = data.giftChannels;
+              if (data.adminPasswordHash) state.adminPasswordHash = data.adminPasswordHash;
+            }
+            resolve();
+          };
+          getReq.onerror = () => resolve();
+        });
+      } catch (e) {}
+    }
+
+    async function persistState() {
+      const payload = {
+        settings: state.settings,
+        productionWishes: state.productionWishes,
+        productionGallery: state.productionGallery,
+        giftChannels: state.giftChannels,
+        adminPasswordHash: state.adminPasswordHash
+      };
+
+      // Save to IndexedDB (supports large photos/videos up to 50MB)
+      try {
+        const db = await openIndexedDb();
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(payload, STORAGE_KEY);
+      } catch (e) {}
+
+      // Also save lightweight copy to localStorage for backward compatibility
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+      cloudPush();
+    }
+
+    // =========================================================================
+    // 4. TOAST NOTIFICATION
+    // =========================================================================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const item = document.createElement('div');
+      item.className = 'toast-item';
+      item.innerHTML = `
+        <span class="emo" style="">✅</span>
+        <span></span>
+      `;
+      item.querySelector('span').textContent = message;
+      container.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(20px)';
+        item.style.transition = 'all 0.25s ease';
+        setTimeout(() => item.remove(), 260);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 5. STRICT COUNTDOWN GATE & REAL TIME VERIFICATION (ASIA/BANGKOK)
+    // =========================================================================
+    function isBirthdayUnlockedNow() {
+      if (state.isTestMode) {
+        if (state.forceUnlockedInTestMode) return true;
+        if (state.simulatedTargetTimeMs !== null) {
+          return Date.now() >= state.simulatedTargetTimeMs;
+        }
+      }
+      const targetMs = new Date(state.settings.targetBirthdayIso).getTime();
+      return Date.now() >= targetMs;
+    }
+
+    function getRemainingMs() {
+      if (state.isTestMode) {
+        if (state.forceUnlockedInTestMode) return 0;
+        if (state.simulatedTargetTimeMs !== null) {
+          return Math.max(0, state.simulatedTargetTimeMs - Date.now());
+        }
+      }
+      const targetMs = new Date(state.settings.targetBirthdayIso).getTime();
+      return Math.max(0, targetMs - Date.now());
+    }
+
+    let celebrationTimer = null;
+
+    function triggerFourSecondCelebrationThenUnlock() {
+      if (state.celebrationPlaying) return;
+      state.celebrationPlaying = true;
+      state.celebrationDoneForCurrentSession = true;
+
+      const overlay = document.getElementById('birthday-celebration-overlay');
+      overlay.classList.add('active');
+      spawnMeteorBurst();
+      launchFireworksShow(4000);
+
+      if (celebrationTimer) clearTimeout(celebrationTimer);
+      celebrationTimer = setTimeout(() => {
+        overlay.classList.remove('active');
+        state.celebrationPlaying = false;
+        syncLockAndMainUI();
+      }, 4000);
+    }
+
+    function syncLockAndMainUI() {
+      const unlocked = isBirthdayUnlockedNow();
+      const gateEl = document.getElementById('fullscreen-countdown-gate');
+      const mainAppEl = document.getElementById('main-unlocked-app');
+
+      if (!unlocked) {
+        // Strictly lock the website: hide main app, close visitor modals, prevent scrolling
+        document.body.classList.add('locked-countdown');
+        gateEl.classList.remove('hidden-gate');
+        mainAppEl.classList.remove('unlocked-visible');
+        closeModal('wish-modal');
+        closeModal('photo-hub-modal');
+        closeModal('gift-modal');
+      } else {
+        // Unlocked! Show main website with the 3 main buttons
+        document.body.classList.remove('locked-countdown');
+        gateEl.classList.add('hidden-gate');
+        mainAppEl.classList.add('unlocked-visible');
+      }
+    }
+
+    function tickCountdown() {
+      const targetMs = (state.isTestMode && state.simulatedTargetTimeMs !== null)
+        ? state.simulatedTargetTimeMs
+        : new Date(state.settings.targetBirthdayIso).getTime();
+
+      const targetFormatted = new Intl.DateTimeFormat('th-TH', {
+        timeZone: 'Asia/Bangkok',
+        dateStyle: 'long',
+        timeStyle: 'short'
+      }).format(new Date(targetMs));
+
+      const targetDisplay = document.getElementById('target-bday-display');
+      if (targetDisplay) {
+        targetDisplay.textContent = state.isTestMode
+          ? `โหมดทดสอบ (Test Mode) • ${targetFormatted}`
+          : `วันเกิดปลา: ${targetFormatted} (Asia/Bangkok)`;
+      }
+
+      const diff = getRemainingMs();
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+
+        // If gate is currently visible and just hit zero, play 4-second celebration first
+        const gateVisible = !document.getElementById('fullscreen-countdown-gate').classList.contains('hidden-gate');
+        if (gateVisible && !state.celebrationDoneForCurrentSession && !state.celebrationPlaying) {
+          triggerFourSecondCelebrationThenUnlock();
+        } else if (!state.celebrationPlaying) {
+          syncLockAndMainUI();
+        }
+        return;
+      }
+
+      // Still counting down -> ensure locked state
+      state.celebrationDoneForCurrentSession = false;
+      syncLockAndMainUI();
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      const secEl = document.getElementById('cd-secs');
+      secEl.textContent = String(secs).padStart(2, '0');
+      secEl.classList.remove('pulse');
+      void secEl.offsetWidth;
+      secEl.classList.add('pulse');
+    }
+
+    // =========================================================================
+    // 6. BACKGROUND, MULTI-PASTEL STARS & METEOR SHOWER ENGINE
+    // =========================================================================
+    function applyBackgroundStyles() {
+      const bg = state.settings.bg;
+      const bgEl = document.getElementById('owner-bg-image');
+      const heroAvatar = document.getElementById('hero-avatar-img');
+
+      // Check if there is a cover photo in gallery
+      const activeGallery = getActiveGallery();
+      const coverPhoto = activeGallery.find(g => g.isCover) || activeGallery[0];
+      const portraitUrl = bg.imageUrl || (coverPhoto ? coverPhoto.imageUrl : DEFAULT_PORTRAIT);
+
+      bgEl.style.backgroundImage = `url("${bg.imageUrl || DEFAULT_PORTRAIT}")`;
+      bgEl.style.backgroundPosition = `${bg.posX}% ${bg.posY}%`;
+      bgEl.style.filter = `brightness(${bg.brightness}%) blur(${bg.blur}px)`;
+      bgEl.style.opacity = (bg.opacity / 100).toFixed(2);
+      if (heroAvatar) {
+        heroAvatar.style.backgroundImage = `url("${portraitUrl}")`;
+      }
+    }
+
+    const skyCanvas = document.getElementById('sky-canvas');
+    const skyCtx = skyCanvas.getContext('2d');
+    let stars = [];
+    let meteors = [];
+    const PASTEL_STAR_COLORS = ['#f472b6', '#a78bfa', '#38bdf8', '#facc15', '#fb923c'];
+
+    function resizeSkyCanvas() {
+      skyCanvas.width = window.innerWidth;
+      skyCanvas.height = window.innerHeight;
+      initStars();
+    }
+
+    function initStars() {
+      const count = Number(state.settings.meteor.starCount) || 65;
+      stars = [];
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * skyCanvas.width,
+          y: Math.random() * skyCanvas.height,
+          r: (Math.random() * 1.8 + 0.7),
+          alpha: Math.random(),
+          dAlpha: (Math.random() * 0.012 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          color: PASTEL_STAR_COLORS[i % PASTEL_STAR_COLORS.length]
+        });
+      }
+    }
+
+    const photoCache = {};
+    function getPhotoImg(url) {
+      if (!photoCache[url]) { const im = new Image(); im.src = url; photoCache[url] = im; }
+      return photoCache[url];
+    }
+    function createMeteor() {
+      const list = getActiveGallery().filter(g => !g.hidden && g.imageUrl);
+      const real = list.filter(g => !g.isSample);
+      const pool = real.length ? real : list;
+      if (!pool.length) return createStreak();
+      const g = pool[Math.floor(Math.random() * pool.length)];
+      return { photo: getPhotoImg(g.imageUrl), x: Math.random() * skyCanvas.width, y: -90, vx: -0.25 - Math.random() * 0.5,
+               vy: 0.8 + Math.random() * 1.1, w: 48 + Math.random() * 36, rot: Math.random() * 0.6 - 0.3, vr: (Math.random() - 0.5) * 0.012, alpha: 0.92 };
+    }
+    function createStreak() {
+      const startX = Math.random() * (skyCanvas.width * 1.2);
+      const startY = Math.random() * (skyCanvas.height * 0.35) - 40;
+      const angle = Math.PI / 4 + (Math.random() * 0.2 - 0.1);
+      const speed = 1.0 + Math.random() * 1.2; // Slower elegant drift speed
+      return {
+        x: startX,
+        y: startY,
+        vx: -Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        len: 70 + Math.random() * 65,
+        alpha: 1,
+        size: 2.2,
+        color: PASTEL_STAR_COLORS[Math.floor(Math.random() * PASTEL_STAR_COLORS.length)]
+      };
+    }
+
+    function spawnMeteorBurst() {
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => meteors.push(createMeteor()), i * 150);
+      }
+    }
+
+    function animateSky() {
+      skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.alpha += s.dAlpha;
+        if (s.alpha > 0.9 || s.alpha < 0.15) s.dAlpha *= -1;
+        skyCtx.save();
+        skyCtx.globalAlpha = Math.max(0.1, Math.min(0.9, s.alpha));
+        skyCtx.fillStyle = s.color;
+        skyCtx.shadowColor = s.color;
+        skyCtx.shadowBlur = 6;
+        skyCtx.beginPath();
+        skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        skyCtx.fill();
+        skyCtx.restore();
+      }
+
+      if (Math.random() < 0.03 && meteors.length < 14) {
+        meteors.push(createMeteor());
+      }
+
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.x += m.vx;
+        m.y += m.vy;
+        if (m.photo) {
+          m.rot += m.vr;
+          if (m.photo.complete && m.photo.naturalWidth) {
+            const im = m.photo, s = Math.min(im.naturalWidth, im.naturalHeight), w = m.w;
+            skyCtx.save();
+            skyCtx.globalAlpha = m.alpha;
+            skyCtx.translate(m.x, m.y);
+            skyCtx.rotate(m.rot);
+            skyCtx.shadowColor = 'rgba(219,39,119,0.35)';
+            skyCtx.shadowBlur = 14;
+            skyCtx.fillStyle = '#fff';
+            skyCtx.beginPath();
+            if (skyCtx.roundRect) skyCtx.roundRect(-w / 2 - 4, -w / 2 - 4, w + 8, w + 8, 10); else skyCtx.rect(-w / 2 - 4, -w / 2 - 4, w + 8, w + 8);
+            skyCtx.fill();
+            skyCtx.shadowBlur = 0;
+            skyCtx.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, -w / 2, -w / 2, w, w);
+            skyCtx.restore();
+          }
+          if (m.y > skyCanvas.height + 120 || m.x < -120) meteors.splice(i, 1);
+          continue;
+        }
+        m.alpha -= 0.005;
+
+        const tailX = m.x - m.vx * (m.len / 8);
+        const tailY = m.y - m.vy * (m.len / 8);
+
+        const grad = skyCtx.createLinearGradient(m.x, m.y, tailX, tailY);
+        grad.addColorStop(0, m.color);
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+
+        skyCtx.save();
+        skyCtx.globalAlpha = Math.max(0, m.alpha);
+        skyCtx.strokeStyle = grad;
+        skyCtx.lineWidth = m.size;
+        skyCtx.lineCap = 'round';
+        skyCtx.beginPath();
+        skyCtx.moveTo(m.x, m.y);
+        skyCtx.lineTo(tailX, tailY);
+        skyCtx.stroke();
+        skyCtx.restore();
+
+        if (m.alpha <= 0 || m.x < -150 || m.y > skyCanvas.height + 150) {
+          meteors.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateSky);
+    }
+
+    // Fireworks Engine
+    const fwCanvas = document.getElementById('fireworks-canvas');
+    const fwCtx = fwCanvas.getContext('2d');
+    let fwParticles = [];
+    let fwRunning = false;
+
+    function launchFireworksShow(durationMs = 4000) {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+      fwCanvas.style.display = 'block';
+      fwRunning = true;
+      fwParticles = [];
+
+      const colors = ['#f472b6', '#a78bfa', '#38bdf8', '#fde047', '#fb923c', '#ffffff'];
+      const burstInterval = setInterval(() => {
+        if (!fwRunning) return;
+        const cx = Math.random() * (fwCanvas.width * 0.7) + fwCanvas.width * 0.15;
+        const cy = Math.random() * (fwCanvas.height * 0.45) + fwCanvas.height * 0.1;
+        for (let i = 0; i < 38; i++) {
+          const angle = (Math.PI * 2 * i) / 38;
+          const speed = 2 + Math.random() * 4.2;
+          fwParticles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            r: 2 + Math.random() * 2.2
+          });
+        }
+      }, 420);
+
+      function stepFireworks() {
+        if (!fwRunning && fwParticles.length === 0) {
+          fwCanvas.style.display = 'none';
+          return;
+        }
+        fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+        for (let i = fwParticles.length - 1; i >= 0; i--) {
+          const p = fwParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.045;
+          p.alpha -= 0.018;
+          fwCtx.save();
+          fwCtx.globalAlpha = Math.max(0, p.alpha);
+          fwCtx.fillStyle = p.color;
+          fwCtx.beginPath();
+          fwCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          fwCtx.fill();
+          fwCtx.restore();
+          if (p.alpha <= 0) fwParticles.splice(i, 1);
+        }
+        requestAnimationFrame(stepFireworks);
+      }
+      requestAnimationFrame(stepFireworks);
+
+      setTimeout(() => {
+        clearInterval(burstInterval);
+        fwRunning = false;
+      }, durationMs);
+    }
+
+    // =========================================================================
+    // 7. RENDER HERO, WISHES, PHOTO HUB ("เอารูปมาแฮป"), AND GIFT MODAL
+    // =========================================================================
+    function getActiveWishes() {
+      return state.isTestMode ? state.testWishes : state.productionWishes;
+    }
+
+    function getActiveGallery() {
+      return state.isTestMode ? state.testGallery : state.productionGallery;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str || '';
+      return div.innerHTML;
+    }
+
+    function renderHeroAndSections() {
+      const titleText = state.settings.heroTitle || 'HAPPY BIRTHDAY PLA';
+      const subText = state.settings.heroSubtitle || 'A special day for someone special.';
+      const badgeText = state.settings.dateBadge || '18 DECEMBER';
+
+      document.getElementById('display-hero-title').innerHTML = titleHtml(titleText);
+      document.getElementById('gate-hero-title').innerHTML = titleHtml(titleText);
+      document.getElementById('celebration-overlay-title').innerHTML = titleHtml(titleText);
+      document.getElementById('display-hero-subtitle').textContent = subText;
+      document.getElementById('display-date-badge').textContent = badgeText;
+      document.getElementById('gate-date-badge').textContent = badgeText;
+
+      applyBackgroundStyles();
+      renderWishesList();
+      renderPhotoHubList();
+      renderGiftList();
+    }
+
+    function renderWishesList() {
+      const container = document.getElementById('wishes-list');
+      const wishes = getActiveWishes().filter(w => !w.hidden);
+      const sorted = [...wishes].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1">ยังไม่มีคำอวยพร มาร่วมเขียนคำอวยพรคนแรกให้ปลากันนะ! 💖</div>`;
+        return;
+      }
+
+      container.innerHTML = sorted.map(w => {
+        const displayName = w.isAnonymous ? 'ไม่ระบุตัวตน (Anonymous)' : w.sender;
+        const initial = w.isAnonymous ? '⭐' : (displayName.trim().charAt(0).toUpperCase() || 'P');
+
+        const mediaItems = [
+          ...(w.images || []).map(img => `
+            <div class="wish-media-item" onclick="openLightbox('image', '${img}', '${escapeHtml(displayName)}', '${escapeHtml(w.message)}')">
+              <img src="${img}" alt="รูปคำอวยพร" loading="lazy">
+            </div>
+          `),
+          ...(w.videos || []).map(vid => `
+            <div class="wish-media-item" onclick="openLightbox('video', '${vid}', '${escapeHtml(displayName)}', '${escapeHtml(w.message)}')">
+              <video src="${vid}" muted playsinline></video>
+              <div class="video-play-pill">▶ ดูวิดีโอ</div>
+            </div>
+          `)
+        ].join('');
+
+        return `
+          <article class="wish-card">
+            ${w.pinned ? `<span class="pin-badge">⭐ ปักหมุด</span>` : ''}
+            <div class="wish-header">
+              <div class="wish-avatar">${escapeHtml(initial)}</div>
+              <div>
+                <div class="wish-sender">
+                  ${escapeHtml(displayName)}
+                  ${w.isSample ? `<span class="sample-tag">ตัวอย่าง</span>` : ''}
+                </div>
+                <div class="wish-time">${escapeHtml(w.createdAt)}</div>
+              </div>
+            </div>
+            <div class="wish-message">${escapeHtml(w.message)}</div>
+            ${mediaItems ? `<div class="wish-media-grid">${mediaItems}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // BUTTON 1: เขียนอวยพรวันเกิด (Guard against locked state)
+    const savedWishSenderMarkup = `
+      <label class="form-label" for="wish-sender-input">ชื่อของคุณ</label>
+      <input type="text" id="wish-sender-input" class="form-input" placeholder="ใส่ชื่อเล่นหรือชื่อของคุณ..." required maxlength="60">
+    `;
+
+    function setWishIdentityMode(mode) {
+      state.wishIdentityMode = mode;
+      document.getElementById('wish-id-named').classList.toggle('active', mode === 'named');
+      document.getElementById('wish-id-anon').classList.toggle('active', mode === 'anonymous');
+
+      const container = document.getElementById('wish-sender-container');
+      if (mode === 'anonymous') {
+        container.innerHTML = '';
+        container.style.display = 'none';
+      } else {
+        container.style.display = 'block';
+        container.innerHTML = savedWishSenderMarkup;
+      }
+    }
+
+    function openWishModal() {
+      if (!isBirthdayUnlockedNow()) {
+        showToast('ยังไม่ถึงเวลาเปิดเว็บไซต์ กรุณารอเวลานับถอยหลังนะคะ ⏳');
+        return;
+      }
+      state.pendingWishMedia = [];
+      document.getElementById('wish-media-preview').innerHTML = '';
+      document.getElementById('wish-message-input').value = '';
+      document.getElementById('wish-upload-progress-wrap').classList.remove('active');
+      document.getElementById('wish-upload-status').classList.remove('active');
+      setWishIdentityMode('named');
+      openModal('wish-modal');
+    }
+
+    function setUploadProgress(percent, statusMsg) {
+      const wrap = document.getElementById('wish-upload-progress-wrap');
+      const bar = document.getElementById('wish-upload-progress-bar');
+      const text = document.getElementById('wish-upload-status');
+      wrap.classList.add('active');
+      text.classList.add('active');
+      bar.style.width = `${percent}%`;
+      text.textContent = statusMsg;
+    }
+
+    function validateVideoDuration(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const video = document.createElement('video');
+        video.preload = 'metadata';
+        video.onloadedmetadata = () => {
+          URL.revokeObjectURL(url);
+          const duration = video.duration;
+          if (duration > 30.4) {
+            reject(new Error(`วิดีโอ "${file.name}" มีความยาว ${Math.ceil(duration)} วินาที (เกินกำหนด 30 วินาที)`));
+          } else {
+            resolve(duration);
+          }
+        };
+        video.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error(`ไม่สามารถอ่านไฟล์วิดีโอ "${file.name}" ได้`));
+        };
+        video.src = url;
+      });
+    }
+
+    async function handleWishMediaSelect(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const allowedImageTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+      const allowedVideoTypes = ['video/mp4', 'video/webm', 'video/quicktime'];
+      const MAX_FILE_BYTES = 50 * 1024 * 1024; // 50 MB per file
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const isImg = allowedImageTypes.includes(file.type);
+        const isVid = allowedVideoTypes.includes(file.type);
+
+        if (!isImg && !isVid) {
+          showToast(`ไฟล์ "${file.name}" ไม่รองรับ (รองรับเฉพาะ JPG, PNG, WebP และวิดีโอ MP4/WebM)`);
+          continue;
+        }
+
+        if (file.size > MAX_FILE_BYTES) {
+          showToast(`ไฟล์ "${file.name}" มีขนาดใหญ่เกิน 50 MB ระบบไม่สามารถจัดเก็บได้`);
+          continue;
+        }
+
+        let videoDurationSec = null;
+        if (isVid) {
+          setUploadProgress(25, `กำลังตรวจสอบความยาววิดีโอ ${file.name}...`);
+          try {
+            videoDurationSec = await validateVideoDuration(file);
+          } catch (err) {
+            showToast(err.message);
+            document.getElementById('wish-upload-progress-wrap').classList.remove('active');
+            document.getElementById('wish-upload-status').classList.remove('active');
+            continue;
+          }
+        }
+
+        // Read file with real progress bar
+        await new Promise(resolve => {
+          const reader = new FileReader();
+          reader.onprogress = e => {
+            if (e.lengthComputable) {
+              const pct = Math.round((e.loaded / e.total) * 100);
+              setUploadProgress(pct, `กำลังอัปโหลด "${file.name}" (${pct}%)`);
+            }
+          };
+          reader.onload = e => {
+            state.pendingWishMedia.push({
+              type: isVid ? 'video' : 'image',
+              url: e.target.result,
+              duration: videoDurationSec ? `${Math.round(videoDurationSec)}s` : null
+            });
+            setUploadProgress(100, `เตรียมไฟล์ "${file.name}" สำเร็จแล้ว ✅`);
+            renderWishMediaPreviews();
+            resolve();
+          };
+          reader.onerror = () => {
+            showToast(`เกิดข้อผิดพลาดในการอ่านไฟล์ "${file.name}"`);
+            resolve();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      event.target.value = '';
+    }
+
+    function renderWishMediaPreviews() {
+      const strip = document.getElementById('wish-media-preview');
+      strip.innerHTML = state.pendingWishMedia.map((m, idx) => `
+        <div class="preview-thumb">
+          ${m.type === 'video'
+            ? `<video src="${m.url}" muted playsinline></video>${m.duration ? `<span class="preview-duration-badge">${m.duration}</span>` : ''}`
+            : `<img src="${m.url}" alt="preview">`}
+          <button type="button" class="preview-remove" onclick="removeWishMediaPreview(${idx})" title="ลบไฟล์นี้">❌</button>
+        </div>
+      `).join('');
+    }
+
+    function removeWishMediaPreview(idx) {
+      state.pendingWishMedia.splice(idx, 1);
+      renderWishMediaPreviews();
+    }
+
+    async function submitWishForm(event) {
+      event.preventDefault();
+      if (!isBirthdayUnlockedNow()) {
+        showToast('ยังไม่ถึงเวลาเปิดเว็บไซต์');
+        return;
+      }
+
+      const isAnon = state.wishIdentityMode === 'anonymous';
+      const senderInput = document.getElementById('wish-sender-input');
+      const senderName = isAnon ? 'Anonymous' : (senderInput ? senderInput.value.trim() : 'Anonymous');
+      const message = document.getElementById('wish-message-input').value.trim();
+
+      if (!message) {
+        showToast('กรุณาเขียนข้อความอวยพรก่อนส่งนะคะ');
+        return;
+      }
+
+      if (cloudOn() && !state.isTestMode) {
+        showToast('กำลังส่งคำอวยพร... ⏳');
+        for (const m of state.pendingWishMedia) m.url = await toCloudUrl(m.url);
+      }
+      const newWish = {
+        id: 'w-' + Date.now(),
+        sender: senderName || 'Anonymous',
+        isAnonymous: isAnon,
+        message,
+        images: state.pendingWishMedia.filter(m => m.type === 'image').map(m => m.url),
+        videos: state.pendingWishMedia.filter(m => m.type === 'video').map(m => m.url),
+        pinned: false,
+        hidden: false,
+        createdAt: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.'
+      };
+
+      try {
+        if (state.isTestMode) {
+          state.testWishes.unshift(newWish);
+        } else {
+          state.productionWishes.unshift(newWish);
+          if (cloudOn()) await cloudFetch('/rest/v1/pla_wishes', { method: 'POST', body: JSON.stringify({ id: newWish.id, data: newWish }) });
+          await persistState();
+        }
+        closeModal('wish-modal');
+        renderHeroAndSections();
+        showToast('ส่งคำอวยพรเรียบร้อยแล้ว 💖');
+      } catch (err) {
+        showToast('พื้นที่จัดเก็บไม่เพียงพอสำหรับไฟล์ขนาดใหญ่นี้ กรุณาลดขนาดไฟล์แล้วลองอีกครั้ง');
+      }
+    }
+
+    // =========================================================================
+    // 8. BUTTON 2: เอารูปมาแฮป (PLA PHOTO GALLERY + IG STORY SHARE / DOWNLOAD)
+    // =========================================================================
+    function openPhotoHubModal() {
+      if (!isBirthdayUnlockedNow()) {
+        showToast('ยังไม่ถึงเวลาเปิดเว็บไซต์ กรุณารอเวลานับถอยหลังนะคะ ⏳');
+        return;
+      }
+      renderPhotoHubList();
+      openModal('photo-hub-modal');
+    }
+
+    function canBrowserShareFiles() {
+      return Boolean(navigator.share && navigator.canShare);
+    }
+
+    function renderPhotoHubList() {
+      const container = document.getElementById('pla-photo-hub-list');
+      if (!container) return;
+      const items = getActiveGallery().filter(g => !g.hidden);
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1">แอดมินยังไม่ได้อัปโหลดรูปภาพในหมวดนี้</div>`;
+        return;
+      }
+
+      const supportsWebShare = canBrowserShareFiles();
+
+      container.innerHTML = items.map(g => `
+        <div class="pla-photo-card">
+          ${g.isCover ? `<span class="cover-ribbon">⭐ รูปหน้าปก</span>` : ''}
+          <div class="pla-photo-img-wrap" onclick="openLightbox('image', '${g.imageUrl}', 'รูปของปลา (PLA)', '')">
+            <img src="${g.imageUrl}" alt="รูปของปลา" loading="lazy">
+          </div>
+          <div class="pla-photo-body">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              ${supportsWebShare ? `
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="sharePhotoForIgStory('${g.imageUrl}', '')">
+                  แชร์รูปลง Story
+                </button>
+              ` : ''}
+              <button type="button" class="btn btn-soft btn-sm" style="flex:1" onclick="triggerMediaDownload('${g.imageUrl}', 'pla-birthday-${g.id}.png')">
+                ดาวน์โหลดรูป
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function dataUriToBlob(dataUri) {
+      const res = await fetch(dataUri);
+      return await res.blob();
+    }
+
+    async function sharePhotoForIgStory(imageUrl, caption) {
+      try {
+        if (navigator.share) {
+          const blob = await dataUriToBlob(imageUrl);
+          const ext = blob.type.includes('svg') ? 'svg' : 'png';
+          const file = new File([blob], `happy-birthday-pla.${ext}`, { type: blob.type });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: 'HAPPY BIRTHDAY PLA',
+              text: caption || 'Happy Birthday Pla! 🎂💖'
+            });
+            return;
+          }
+        }
+        // Fallback: download image and guide user
+        triggerMediaDownload(imageUrl, 'happy-birthday-pla.png');
+        showToast('ดาวน์โหลดรูปแล้ว! เปิดแอป Instagram แล้วเลือกรูปนี้ขึ้น Story ได้เลย ✨');
+      } catch (e) {
+        if (e && e.name !== 'AbortError') {
+          triggerMediaDownload(imageUrl, 'happy-birthday-pla.png');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 9. BUTTON 3: ให้ของขวัญ (QR PROMPTPAY + BANK INFO + "คัดลอกเลขบัญชีแล้ว")
+    // =========================================================================
+    function openGiftModal() {
+      if (!isBirthdayUnlockedNow()) {
+        showToast('ยังไม่ถึงเวลาเปิดเว็บไซต์ กรุณารอเวลานับถอยหลังนะคะ ⏳');
+        return;
+      }
+      renderGiftList();
+      openModal('gift-modal');
+    }
+
+    function renderGiftList() {
+      const container = document.getElementById('gift-list');
+      if (!container) return;
+
+      if (state.giftChannels.length === 0) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1">ยังไม่มีข้อมูลช่องทางของขวัญ</div>`;
+        return;
+      }
+
+      container.innerHTML = state.giftChannels.map(ch => {
+        if (ch.type === 'qr') {
+          return `
+            <div class="gift-cute-card">
+              <div>
+                <span class="date-pill" style="margin-bottom:8px">QR CODE พร้อมเพย์</span>
+                ${ch.isSample ? `<span class="sample-tag">ตัวอย่าง</span>` : ''}
+                <div class="qr-preview-box" onclick="openLightbox('image', '${ch.qrUrl}', 'QR Code พร้อมเพย์', 'ชื่อบัญชี: ${escapeHtml(ch.accountName || 'ปลา (PLA)')}')">
+                  <img src="${ch.qrUrl}" alt="QR Code พร้อมเพย์">
+                </div>
+                <div style="font-weight:800;font-size:0.96rem;color:var(--ink);margin-top:8px">
+                  ชื่อบัญชี: ${escapeHtml(ch.accountName || 'ปลา (PLA)')}
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openLightbox('image', '${ch.qrUrl}', 'QR Code พร้อมเพย์', 'ชื่อบัญชี: ${escapeHtml(ch.accountName || 'ปลา (PLA)')}')">
+                  ขยายรูป QR
+                </button>
+                <button type="button" class="btn btn-soft btn-sm" onclick="triggerMediaDownload('${ch.qrUrl}', 'pla-promptpay-qr.png')">
+                  ดาวน์โหลด QR Code
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="gift-cute-card">
+              <div>
+                <span class="date-pill" style="margin-bottom:8px;background:var(--peach-soft);color:var(--peach-accent)">บัญชีธนาคาร</span>
+                ${ch.isSample ? `<span class="sample-tag">ตัวอย่าง</span>` : ''}
+                <h4 style="font-size:1.08rem;margin:6px 0 12px;color:var(--ink)">${escapeHtml(ch.title)}</h4>
+                <div class="bank-box">
+                  <div style="font-size:0.85rem;color:var(--ink-muted)">ชื่อบัญชี: <strong>${escapeHtml(ch.accountName)}</strong></div>
+                  <div class="bank-number">${escapeHtml(ch.accountNumber)}</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="copyBankNumber('${escapeHtml(ch.accountNumber)}')">
+                <span class="emo" style="">📋</span>
+                คัดลอกเลขบัญชี
+              </button>
+            </div>
+          `;
+        }
+      }).join('');
+    }
+
+    function copyBankNumber(num) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(() => {
+          showToast('คัดลอกเลขบัญชีแล้ว');
+        }).catch(() => {
+          showToast('คัดลอกเลขบัญชีแล้ว');
+        });
+      } else {
+        showToast('คัดลอกเลขบัญชีแล้ว');
+      }
+    }
+
+    // =========================================================================
+    // 10. LIGHTBOX & DOWNLOAD UTILITIES
+    // =========================================================================
+    function openLightbox(type, url, title, caption) {
+      state.currentLightboxItem = { type, url, title, caption };
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      const holder = document.getElementById('lightbox-media-holder');
+      if (type === 'video') {
+        holder.innerHTML = `<video src="${url}" controls autoplay style="max-width:100%;max-height:80vh;border-radius:4px"></video>`;
+      } else {
+        holder.innerHTML = `<img src="${url}" alt="${escapeHtml(title)}" style="max-width:100%;max-height:80vh;object-fit:contain;border-radius:4px">`;
+      }
+      openModal('lightbox-modal');
+    }
+
+    function triggerMediaDownload(dataUrl, filename) {
+      try {
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = filename || 'pla-birthday-image.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('ดาวน์โหลดรูปภาพเรียบร้อยแล้ว (ใช้งานได้เต็มรูปแบบเมื่อเปิดไฟล์เว็บแบบ Standalone)');
+      } catch (e) {
+        showToast('เตรียมไฟล์รูปภาพเรียบร้อยแล้ว');
+      }
+    }
+
+    function downloadCurrentLightboxMedia() {
+      if (!state.currentLightboxItem) return;
+      const ext = state.currentLightboxItem.type === 'video' ? 'mp4' : 'png';
+      triggerMediaDownload(state.currentLightboxItem.url, `pla-birthday-${Date.now()}.${ext}`);
+    }
+
+    function shareCurrentLightboxFile() {
+      if (!state.currentLightboxItem) return;
+      sharePhotoForIgStory(state.currentLightboxItem.url, state.currentLightboxItem.caption);
+    }
+
+    // =========================================================================
+    // 11. SECRET ADMIN ENTRY & SHA-256 PASSWORD AUTHENTICATION
+    // =========================================================================
+    async function sha256Hex(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(text);
+        const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Fallback simple hash if subtle crypto unavailable
+      let h = 0;
+      for (let i = 0; i < text.length; i++) {
+        h = (Math.imul(31, h) + text.charCodeAt(i)) | 0;
+      }
+      return String(h);
+    }
+
+    function triggerSecretAdminEntry() {
+      if (state.adminAuthenticated) {
+        openSecretAdminModal();
+      } else {
+        const hintEl = document.getElementById('admin-login-hint');
+        if (!state.adminPasswordHash) {
+          hintEl.textContent = 'ยังไม่ได้ตั้งรหัสผ่านแอดมิน: กรอกรหัสผ่านที่คุณต้องการใช้ เพื่อตั้งเป็นรหัสผ่านแอดมินของเว็บไซต์นี้';
+        } else {
+          hintEl.textContent = 'กรุณากรอกรหัสผ่านแอดมินเพื่อเข้าจัดการข้อมูลเว็บไซต์';
+        }
+        document.getElementById('admin-password-input').value = '';
+        openModal('admin-login-modal');
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('admin-password-input');
+      const btn = document.getElementById('toggle-pwd-btn');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'ซ่อน';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'แสดง';
+      }
+    }
+
+    async function resetAdminPassword() {
+      const btn = document.getElementById('reset-pwd-btn');
+      if (btn && !btn.dataset.armed) {
+        btn.dataset.armed = '1';
+        btn.textContent = '⚠️ กดอีกครั้งเพื่อยืนยันรีเซ็ตรหัส';
+        setTimeout(() => { delete btn.dataset.armed; btn.textContent = '🔑 ลืมรหัสผ่าน? รีเซ็ตรหัส'; }, 5000);
+        return;
+      }
+      if (btn) { delete btn.dataset.armed; btn.textContent = '🔑 ลืมรหัสผ่าน? รีเซ็ตรหัส'; }
+      state.adminPasswordHash = null;
+      state.adminAuthenticated = false;
+      try { localStorage.removeItem('pla_admin_hash'); } catch (e) {}
+      await persistState();
+      triggerSecretAdminEntry();
+      showToast('รีเซ็ตรหัสผ่านแล้ว 🔑 กรอกรหัสใหม่ที่ต้องการได้เลย');
+    }
+
+    async function submitAdminLogin(event) {
+      event.preventDefault();
+      const rawPwd = document.getElementById('admin-password-input').value;
+      if (!rawPwd) return;
+
+      const hashed = await sha256Hex(rawPwd);
+
+      if (!state.adminPasswordHash) {
+        // First-time owner setup: store SHA-256 hash
+        state.adminPasswordHash = hashed;
+        state.adminAuthenticated = true;
+        await persistState();
+        closeModal('admin-login-modal');
+        openSecretAdminModal();
+        showToast('ตั้งรหัสผ่านและเข้าสู่ระบบแอดมินเรียบร้อยแล้ว 🔓');
+        return;
+      }
+
+      if (hashed === state.adminPasswordHash) {
+        state.adminAuthenticated = true;
+        closeModal('admin-login-modal');
+        openSecretAdminModal();
+        showToast('เข้าสู่ระบบแอดมินสำเร็จ 🔓');
+      } else {
+        showToast('รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง');
+      }
+    }
+
+    function logoutAdminSession() {
+      state.adminAuthenticated = false;
+      closeModal('admin-modal');
+      showToast('ออกจากระบบแอดมินเรียบร้อยแล้ว');
+    }
+
+    async function changeAdminPassword() {
+      if (!state.adminAuthenticated) return;
+      const newPwd = document.getElementById('adm-new-password').value;
+      if (!newPwd || newPwd.length < 4) {
+        showToast('กรุณาตั้งรหัสผ่านอย่างน้อย 4 ตัวอักษร');
+        return;
+      }
+      state.adminPasswordHash = await sha256Hex(newPwd);
+      document.getElementById('adm-new-password').value = '';
+      await persistState();
+      showToast('เปลี่ยนรหัสผ่านแอดมินเรียบร้อยแล้ว');
+    }
+
+    // Secret Entry Triggers:
+    // 1. Long-press (1.5 seconds) on Hero Title, Gate Title, or Portrait
+    function attachLongPressTrigger(el) {
+      if (!el) return;
+      let pressTimer = null;
+      const start = () => {
+        pressTimer = setTimeout(() => {
+          triggerSecretAdminEntry();
+        }, 1200);
+      };
+      const cancel = () => {
+        if (pressTimer) clearTimeout(pressTimer);
+      };
+      el.addEventListener('mousedown', start);
+      el.addEventListener('touchstart', start, { passive: true });
+      el.addEventListener('mouseup', cancel);
+      el.addEventListener('mouseleave', cancel);
+      el.addEventListener('touchend', cancel);
+    }
+
+    // 2. Multi-tap 5 times on Footer text
+    function attachFooterMultiTap() {
+      const el = document.getElementById('secret-footer-tap');
+      if (!el) return;
+      let taps = 0;
+      let tapTimeout = null;
+      el.addEventListener('click', () => {
+        taps += 1;
+        if (tapTimeout) clearTimeout(tapTimeout);
+        if (taps >= 5) {
+          taps = 0;
+          triggerSecretAdminEntry();
+        } else {
+          tapTimeout = setTimeout(() => { taps = 0; }, 1600);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 12. ADMIN PANEL OPERATIONS (PROTECTED BY ADMIN AUTH)
+    // =========================================================================
+    function openSecretAdminModal() {
+      if (!state.adminAuthenticated) {
+        triggerSecretAdminEntry();
+        return;
+      }
+      syncAdminInputsFromState();
+      renderAdminGalleryTable();
+      renderAdminWishesTable();
+      openModal('admin-modal');
+    }
+
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll('.admin-tab-pane').forEach(p => p.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+      btn.parentElement.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function syncAdminInputsFromState() {
+      document.getElementById('adm-owner-name').value = state.settings.ownerName || 'PLA';
+      document.getElementById('adm-date-badge').value = state.settings.dateBadge || '18 DECEMBER';
+      document.getElementById('adm-hero-title').value = state.settings.heroTitle || 'HAPPY BIRTHDAY PLA';
+      document.getElementById('adm-hero-subtitle').value = state.settings.heroSubtitle || 'A special day for someone special.';
+
+      const qrChannel = state.giftChannels.find(c => c.type === 'qr');
+      const bankChannel = state.giftChannels.find(c => c.type === 'bank');
+      if (qrChannel) {
+        document.getElementById('adm-qr-acc-name').value = qrChannel.accountName || '';
+      }
+      if (bankChannel) {
+        document.getElementById('adm-bank-name').value = bankChannel.title || '';
+        document.getElementById('adm-bank-acc-name').value = bankChannel.accountName || '';
+        document.getElementById('adm-bank-acc-num').value = bankChannel.accountNumber || '';
+      }
+
+      document.getElementById('adm-supabase-url').value = state.settings.supabaseUrl || '';
+      document.getElementById('adm-supabase-key').value = state.settings.supabaseAnonKey || '';
+    }
+
+    async function saveGeneralSettings() {
+      if (!state.adminAuthenticated) return;
+      state.settings.ownerName = document.getElementById('adm-owner-name').value.trim() || 'PLA';
+      state.settings.dateBadge = document.getElementById('adm-date-badge').value.trim() || '18 DECEMBER';
+      state.settings.heroTitle = document.getElementById('adm-hero-title').value.trim() || 'HAPPY BIRTHDAY PLA';
+      state.settings.heroSubtitle = document.getElementById('adm-hero-subtitle').value.trim();
+
+      const dtVal = document.getElementById('adm-target-datetime').value;
+      if (dtVal) {
+        state.settings.targetBirthdayIso = dtVal + ':00+07:00';
+      }
+
+      await persistState();
+      renderHeroAndSections();
+      tickCountdown();
+      showToast('บันทึกข้อมูลเว็บไซต์และเวลา Countdown เรียบร้อยแล้ว');
+    }
+
+    async function unlockCountdownImmediatelyForOwner() {
+      if (!state.adminAuthenticated) return;
+      state.settings.targetBirthdayIso = '2020-12-18T00:00:00+07:00';
+      document.getElementById('adm-target-datetime').value = '2020-12-18T00:00';
+      await persistState();
+      tickCountdown();
+      closeModal('admin-modal');
+      showToast('ปลดล็อกเข้าสู่หน้าเว็บไซต์หลักเรียบร้อยแล้ว 🎉');
+    }
+
+    function setNextYearBirthdayTarget() {
+      if (!state.adminAuthenticated) return;
+      const now = new Date();
+      let year = now.getFullYear();
+      const dec18ThisYear = new Date(`${year}-12-18T00:00:00+07:00`);
+      if (now >= dec18ThisYear) year += 1;
+      document.getElementById('adm-target-datetime').value = `${year}-12-18T00:00`;
+      saveGeneralSettings();
+    }
+
+    function handleAdminBgUpload(event) {
+      if (!state.adminAuthenticated) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async e => {
+        state.settings.bg.imageUrl = await toCloudUrl(e.target.result);
+        await persistState();
+        applyBackgroundStyles();
+        showToast('อัปเดตรูปพื้นหลังและรูปโปรไฟล์เรียบร้อยแล้ว');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateBgAndMeteorSettings() {
+      if (!state.adminAuthenticated) return;
+      const bg = state.settings.bg;
+      bg.opacity = document.getElementById('bg-opacity').value;
+      bg.blur = document.getElementById('bg-blur').value;
+      document.getElementById('bg-opacity-val').textContent = bg.opacity + '%';
+      document.getElementById('bg-blur-val').textContent = bg.blur + 'px';
+      applyBackgroundStyles();
+      persistState();
+    }
+
+    // Admin Photo Management (Upload Multiple, Reorder, Set Cover, Delete)
+    async function adminUploadMultiplePhotos() {
+      if (!state.adminAuthenticated) return;
+      const fileInput = document.getElementById('adm-gallery-files');
+      const captionInput = document.getElementById('adm-gallery-caption');
+      const files = Array.from(fileInput.files || []);
+      if (files.length === 0) {
+        showToast('กรุณาเลือกรูปภาพอย่างน้อย 1 รูป');
+        return;
+      }
+
+      const captionText = captionInput.value.trim() || 'รูปวันเกิดปลา ✨';
+      const targetList = getActiveGallery();
+
+      for (const file of files) {
+        await new Promise(resolve => {
+          const reader = new FileReader();
+          reader.onload = async e => {
+            const cu = await toCloudUrl(e.target.result);
+            targetList.unshift({
+              id: 'g-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+              sender: 'PLA',
+              isAnonymous: false,
+              isSample: false,
+              isCover: false,
+              caption: captionText,
+              imageUrl: cu,
+              pinned: false,
+              hidden: false,
+              createdAt: 'วันนี้'
+            });
+            resolve();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      fileInput.value = '';
+      captionInput.value = '';
+      await persistState();
+      renderHeroAndSections();
+      renderAdminGalleryTable();
+      showToast(`อัปโหลดรูปภาพ ${files.length} รูปเรียบร้อยแล้ว 📸`);
+    }
+
+    function renderAdminGalleryTable() {
+      const container = document.getElementById('admin-gallery-table');
+      if (!container) return;
+      const gallery = getActiveGallery();
+      if (gallery.length === 0) {
+        container.innerHTML = `<div class="empty-state">ยังไม่มีรูปภาพ</div>`;
+        return;
+      }
+
+      container.innerHTML = gallery.map((g, idx) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid var(--border-soft);flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:12px">
+            <img src="${g.imageUrl}" alt="thumb" style="width:56px;height:56px;border-radius:10px;object-fit:cover">
+            <div>
+              <div style="font-weight:700;font-size:0.88rem">
+                ลำดับที่ ${idx + 1} ${g.isCover ? '<span style="color:var(--pink-accent)">[⭐ รูปหน้าปก]</span>' : ''}
+              </div>
+              <input type="text" class="form-input" style="padding:5px 10px;font-size:0.82rem;margin-top:4px;max-width:280px" value="${escapeHtml(g.caption)}" onchange="adminUpdatePhotoCaption('${g.id}', this.value)">
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="adminMovePhoto(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑ เลื่อนขึ้น</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="adminMovePhoto(${idx}, 1)" ${idx === gallery.length - 1 ? 'disabled' : ''}>↓ เลื่อนลง</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="adminSetCoverPhoto('${g.id}')">ตั้งเป็นหน้าปก</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="adminDeletePhoto('${g.id}')">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function adminUpdatePhotoCaption(id, newCaption) {
+      const item = getActiveGallery().find(g => g.id === id);
+      if (item) {
+        item.caption = newCaption.trim();
+        persistState();
+        renderPhotoHubList();
+      }
+    }
+
+    function adminMovePhoto(index, direction) {
+      const list = getActiveGallery();
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= list.length) return;
+      const temp = list[index];
+      list[index] = list[targetIndex];
+      list[targetIndex] = temp;
+      persistState();
+      renderHeroAndSections();
+      renderAdminGalleryTable();
+    }
+
+    function adminSetCoverPhoto(id) {
+      const list = getActiveGallery();
+      list.forEach(g => { g.isCover = (g.id === id); });
+      const chosen = list.find(g => g.id === id);
+      if (chosen) {
+        state.settings.bg.imageUrl = chosen.imageUrl;
+      }
+      persistState();
+      renderHeroAndSections();
+      renderAdminGalleryTable();
+      showToast('ตั้งเป็นรูปภาพหน้าปกเรียบร้อยแล้ว ⭐');
+    }
+
+    function adminDeletePhoto(id) {
+      const list = getActiveGallery();
+      const idx = list.findIndex(g => g.id === id);
+      if (idx > -1) {
+        list.splice(idx, 1);
+        persistState();
+        renderHeroAndSections();
+        renderAdminGalleryTable();
+        showToast('ลบรูปภาพเรียบร้อยแล้ว');
+      }
+    }
+
+    // Admin Wishes Management
+    function renderAdminWishesTable() {
+      const container = document.getElementById('admin-wishes-table');
+      if (!container) return;
+      const wishes = getActiveWishes();
+      if (wishes.length === 0) {
+        container.innerHTML = `<div class="empty-state">ไม่มีรายการคำอวยพร</div>`;
+        return;
+      }
+      container.innerHTML = wishes.map(w => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid var(--border-soft);flex-wrap:wrap">
+          <div style="max-width:500px">
+            <div style="font-weight:700;font-size:0.9rem">
+              ${escapeHtml(w.isAnonymous ? 'Anonymous' : w.sender)}
+              ${w.hidden ? '<span style="color:var(--danger)">[ซ่อนอยู่]</span>' : ''}
+            </div>
+            <div style="font-size:0.84rem;color:var(--ink-muted)">${escapeHtml(w.message)}</div>
+            <div style="font-size:0.75rem;color:var(--ink-light);margin-top:2px">
+              รูปแนบ: ${(w.images || []).length} รูป • วิดีโอแนบ: ${(w.videos || []).length} คลิป
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="adminToggleHideWish('${w.id}')">${w.hidden ? 'แสดง' : 'ซ่อน'}</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="adminDeleteWish('${w.id}')">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function adminToggleHideWish(id) {
+      const item = getActiveWishes().find(w => w.id === id);
+      if (item) {
+        item.hidden = !item.hidden;
+        persistState();
+        renderHeroAndSections();
+        renderAdminWishesTable();
+      }
+    }
+
+    function adminDeleteWish(id) {
+      const list = getActiveWishes();
+      const idx = list.findIndex(w => w.id === id);
+      if (idx > -1) {
+        (state.deletedWishIds = state.deletedWishIds || []).push(id);
+        list.splice(idx, 1);
+        persistState();
+        renderHeroAndSections();
+        renderAdminWishesTable();
+        showToast('ลบคำอวยพรเรียบร้อยแล้ว');
+      }
+    }
+
+    // Admin Gift Management
+    function adminUpdateQrImage(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async e => {
+        const cu = await toCloudUrl(e.target.result);
+        let qrCh = state.giftChannels.find(c => c.type === 'qr');
+        if (!qrCh) {
+          qrCh = { id: 'gift-qr', type: 'qr', title: 'QR Code พร้อมเพย์', accountName: '', accountNumber: '', qrUrl: '', description: '' };
+          state.giftChannels.unshift(qrCh);
+        }
+        qrCh.qrUrl = cu;
+        qrCh.isSample = false;
+        persistState();
+        renderGiftList();
+        showToast('อัปโหลดรูป QR Code พร้อมเพย์เรียบร้อยแล้ว');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function adminSaveGiftSettings() {
+      if (!state.adminAuthenticated) return;
+      const qrAccName = document.getElementById('adm-qr-acc-name').value.trim();
+      const bankTitle = document.getElementById('adm-bank-name').value.trim();
+      const bankAccName = document.getElementById('adm-bank-acc-name').value.trim();
+      const bankAccNum = document.getElementById('adm-bank-acc-num').value.trim();
+
+      let qrCh = state.giftChannels.find(c => c.type === 'qr');
+      if (qrCh && qrAccName) {
+        qrCh.accountName = qrAccName;
+        qrCh.isSample = false;
+      }
+
+      let bankCh = state.giftChannels.find(c => c.type === 'bank');
+      if (!bankCh) {
+        bankCh = { id: 'gift-bank', type: 'bank', title: '', accountName: '', accountNumber: '', qrUrl: '', description: '' };
+        state.giftChannels.push(bankCh);
+      }
+      if (bankTitle) bankCh.title = bankTitle;
+      if (bankAccName) bankCh.accountName = bankAccName;
+      if (bankAccNum) {
+        bankCh.accountNumber = bankAccNum;
+        bankCh.isSample = false;
+      }
+
+      await persistState();
+      renderGiftList();
+      showToast('บันทึกข้อมูลช่องทางของขวัญเรียบร้อยแล้ว 🎁');
+    }
+
+    async function saveSupabaseConfig() {
+      state.settings.supabaseUrl = document.getElementById('adm-supabase-url').value.trim();
+      state.settings.supabaseAnonKey = document.getElementById('adm-supabase-key').value.trim();
+      await persistState();
+      cloudPull.last = null;
+      if (await cloudPull()) renderHeroAndSections();
+      showToast('บันทึกการตั้งค่าฐานข้อมูลเรียบร้อยแล้ว');
+    }
+
+    // =========================================================================
+    // 13. TEST MODE FUNCTIONS (ISOLATED SANDBOX)
+    // =========================================================================
+    function enableTestMode() {
+      state.isTestMode = true;
+      document.getElementById('test-mode-floating-bar').classList.add('active');
+      renderHeroAndSections();
+      tickCountdown();
+      showToast('เปิดใช้งาน Test Mode แล้ว (ข้อมูลแยกจากเว็บจริง)');
+    }
+
+    function disableTestMode() {
+      state.isTestMode = false;
+      state.simulatedTargetTimeMs = null;
+      state.forceUnlockedInTestMode = false;
+      state.celebrationDoneForCurrentSession = false;
+      document.getElementById('test-mode-floating-bar').classList.remove('active');
+      renderHeroAndSections();
+      tickCountdown();
+      showToast('ปิด Test Mode และกลับไปใช้เวลาจริงเรียบร้อยแล้ว');
+    }
+
+    function simulateCountdownRemaining(seconds) {
+      enableTestMode();
+      state.forceUnlockedInTestMode = false;
+      state.celebrationDoneForCurrentSession = false;
+      state.simulatedTargetTimeMs = Date.now() + (seconds * 1000);
+      closeModal('admin-modal');
+      tickCountdown();
+      showToast(`จำลองเวลาถอยหลังเหลือ ${seconds} วินาที`);
+    }
+
+    function testUnlockedMainWebsiteNow() {
+      enableTestMode();
+      state.forceUnlockedInTestMode = true;
+      state.celebrationDoneForCurrentSession = true;
+      closeModal('admin-modal');
+      syncLockAndMainUI();
+      showToast('เปิดหน้าเว็บไซต์หลักหลังปลดล็อก (โหมดทดสอบ)');
+    }
+
+    // =========================================================================
+    // 14. MODAL UTILITIES & INITIALIZATION
+    // =========================================================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('open');
+        document.body.classList.add('modal-open');
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+      if (id === 'lightbox-modal') {
+        document.getElementById('lightbox-media-holder').innerHTML = '';
+      }
+
+      // Check if any other modal is still open
+      const anyOpen = Array.from(document.querySelectorAll('.modal-backdrop')).some(m => m.classList.contains('open'));
+      if (!anyOpen) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', e => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+
+    function checkUrlSecretParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('admin') || params.has('access') || window.location.hash === '#admin') {
+        triggerSecretAdminEntry();
+      }
+    }
+
+    async function initApp() {
+      await loadFromIndexedDb();
+      await cloudPull();
+      setInterval(async () => { if (!state.adminAuthenticated && await cloudPull()) renderHeroAndSections(); }, 20000);
+      window.addEventListener('resize', resizeSkyCanvas);
+      resizeSkyCanvas();
+      animateSky();
+      renderHeroAndSections();
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      attachLongPressTrigger(document.getElementById('gate-hero-title'));
+      attachLongPressTrigger(document.getElementById('display-hero-title'));
+      attachLongPressTrigger(document.getElementById('secret-hold-portrait'));
+      attachFooterMultiTap();
+      checkUrlSecretParams();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
